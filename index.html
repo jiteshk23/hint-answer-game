@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
 <meta name="theme-color" content="#111827">
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="apple-touch-icon" href="./icon-192.png">
@@ -47,7 +47,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;min
 h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px;color:var(--muted)}
 .muted{color:var(--muted)}.small{font-size:13px}.panel{display:block;width:100%;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;min-width:0}.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;max-width:100%;min-width:0;justify-items:stretch;align-content:start}.stack>*{min-width:0;max-width:100%}.panel.stack{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere}.panel.stack>h2,.panel.stack>p,.panel.stack>button,.panel.stack>div{min-width:0;max-width:100%}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:100%;max-width:100%;min-width:0}.row>*{flex:1 1 0;min-width:0}.row .fit{flex:0 0 auto}.hidden{display:none!important}
 #players{display:flex;flex-direction:column;gap:12px;min-width:0;width:100%}.player-row{display:flex;gap:8px;align-items:center;min-width:0;max-width:100%;margin:0}.player-row input{flex:1;min-width:0;width:0}.player-row button{flex:0 0 auto;padding:9px 12px}
-#gameLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:100%;min-width:0}.round-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.round-top strong{font-size:18px}.hint{font-size:20px;line-height:1.5;height:220px;min-height:220px;max-height:220px;overflow-y:auto;overflow-x:hidden;display:block;padding:12px 10px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}.hint.answer-revealed{background:#3b315e;border:2px solid #a78bfa;color:#fff;display:flex;align-items:center;font-weight:700}
+#gameLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:100%;min-width:0}.round-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.round-top strong{font-size:18px}.hint{font-size:20px;line-height:1.5;height:220px;min-height:220px;max-height:220px;overflow-y:auto;overflow-x:hidden;display:block;padding:12px 10px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}.hint.answer-revealed{background:#3b315e;border:2px solid #a78bfa;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:clamp(28px,7vw,38px);line-height:1.2;padding:20px}
 .answer{padding:10px 12px;background:#0d1527;border:1px dashed #536482;border-radius:11px}.answer b{color:var(--good)}
 .row:has(>.stat){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
 .stat{background:#0d1527;border-radius:10px;padding:12px 7px;text-align:center;min-width:0;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
@@ -62,10 +62,10 @@ h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;m
 button.score-action{background:#6746a5;color:#fff}
 @media(max-width:380px){.hint-toolbar{gap:6px}.hint-toolbar button{font-size:12px;padding:9px 3px}}
 .guess-status{min-height:22px;color:var(--muted);font-size:13px}.player-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.player-pick button{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.sidebar{display:none}.sidebar.open{display:block}.round-list{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.round-list button{padding:8px 4px;min-height:40px}.round-list button.active{outline:2px solid var(--accent);background:#30446d;color:white}.round-list button.done{background:#20513f;color:white}
+.sidebar{display:none}.sidebar.open{display:block}.round-list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;width:100%;min-height:44px}.round-list button{display:block;width:100%;padding:8px 4px;min-height:40px;font-size:14px}.round-list button.active{outline:2px solid var(--accent);background:#30446d;color:white}.round-list button.done{background:#20513f;color:white}
 .score-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.score-row:last-child{border:0}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-@media(min-width:700px){#gameLayout{grid-template-columns:220px minmax(0,1fr)}.sidebar{display:block}.sidebar-toggle{display:none}}
+@media(min-width:700px){#gameLayout{grid-template-columns:220px minmax(0,1fr)}.sidebar{display:block}.sidebar-toggle{display:none}.round-list{display:grid!important}}
 
 .question-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
 .question-actions button{width:100%;min-height:52px}
@@ -76,6 +76,11 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 .results-footer{margin-top:auto;padding-top:24px;position:sticky;bottom:calc(8px + env(safe-area-inset-bottom));background:linear-gradient(transparent,var(--panel) 22%);padding-bottom:4px}
 .results-footer button{width:100%;min-height:58px}
 @media(max-width:380px){.hint-toolbar{gap:7px}.hint-toolbar button{font-size:13px;padding:9px 4px}.question-nav button{font-size:12px;gap:4px}}
+
+html, body, button, input, select, textarea, label, .panel, .hint {
+  touch-action: manipulation;
+}
+button, .nav-arrow { -webkit-tap-highlight-color: transparent; }
 </style>
 </head>
 <body>
@@ -221,7 +226,7 @@ function render(){
  $("gameProgress").textContent=`${game.filter((_,i)=>roundStates[i].done).length} of ${game.length} questions completed`;
  $("roundState").textContent=s.done?(s.solvedBy?`Solved by ${s.solvedBy}`:"Skipped"):"In progress";
  $("hintCount").textContent=`${visible} / ${r.hints.length}`;
- $("guessesLeft").textContent=Math.max(0,r.guessesAllowed-s.guesses);
+ 
  $("pointsNow").textContent=visible?r.hints[visible-1].points:"—";
  const hintEl=$("hintText");
  hintEl.textContent=answerVisible?r.answer:(visible?r.hints[idx-1].hint:"No hint available.");
@@ -230,13 +235,23 @@ function render(){
    ? `Scored ${s.earned} point(s)${s.solvedBy?` for ${s.solvedBy}`:""}. Hint browsing does not change the score.`
    : (visible?(idx<visible?`Reviewing hint ${idx}; scoring remains locked at hint ${visible} (${r.hints[visible-1].points} points).`:`Scoring value after hint ${visible}: ${r.hints[visible-1].points} point(s)`):"");
  $("prevHint").disabled=!visible||idx<=1;
- $("nextHint").disabled=(s.done ? idx>=r.hints.length : visible>=r.hints.length||s.guesses>=r.guessesAllowed);
- $("solved").disabled=s.done||visible===0||s.guesses>=visible||s.guesses>=r.guessesAllowed;
+ $("nextHint").disabled=idx>=r.hints.length;
+ $("solved").disabled=s.done||visible===0;
  $("solved").textContent=s.done?(s.solvedBy?"Scored":"Question completed"):"Give score";
  $("prevRound").disabled=current===0;$("nextRound").disabled=current===game.length-1;
  $("guessStatus").textContent=s.done?(s.solvedBy?`Awarded ${s.earned} points to ${s.solvedBy}.`:"Question completed."):`${s.guesses} guess(es) used. ${visible>s.guesses?"A guess is available for this hint. Tap Next to record an incorrect guess and continue.":visible===0?"Reveal the first hint to begin.":"No guess remains for the current hint."}`;
- $("roundList").innerHTML="";
- roundStates.forEach((rs,i)=>{const b=document.createElement("button");b.textContent=i+1;b.className=(i===current?"active ":"")+(rs.done?"done":"");b.onclick=()=>{current=i;answerVisible=false;render();$("roundSidebar").classList.remove("open")};$("roundList").append(b)});
+ const list=$("roundList");
+ list.replaceChildren();
+ const questionButtons=roundStates.map((rs,i)=>{
+   const b=document.createElement("button");
+   b.type="button";
+   b.textContent=String(i+1);
+   b.setAttribute("aria-label",`Go to question ${i+1}`);
+   b.className=(i===current?"active ":"")+(rs.done?"done":"");
+   b.onclick=()=>{current=i;answerVisible=false;render();$("roundSidebar").classList.remove("open")};
+   return b;
+ });
+ list.append(...questionButtons);
 }
 $("nextHint").onclick=()=>{
  const s=state(),r=round(),idx=s.viewHint||s.revealed;
@@ -244,18 +259,20 @@ $("nextHint").onclick=()=>{
    if(idx<r.hints.length){s.viewHint=idx+1;answerVisible=false;render();}
    return;
  }
- if(s.revealed>=r.hints.length||s.guesses>=r.guessesAllowed)return;
- // Moving forward records the current hint's one allowed guess as incorrect.
- if(s.revealed>s.guesses)s.guesses++;
- s.revealed++;
- s.viewHint=null;
+ if(idx>=r.hints.length)return;
+ if(idx<s.revealed){
+   s.viewHint=idx+1;
+ }else{
+   s.revealed++;
+   s.viewHint=null;
+ }
  answerVisible=false;
  render();
 };
 $("prevHint").onclick=()=>{const s=state(),idx=s.viewHint||s.revealed;if(idx>1){s.viewHint=idx-1;answerVisible=false;render()}};
 $("solved").onclick=()=>{
  const s=state();
- if(s.done||!s.revealed||s.guesses>=s.revealed||s.guesses>=round().guessesAllowed)return;
+ if(s.done||!s.revealed)return;
  $("solverChoices").innerHTML="";
  $("solveDialogPoints").textContent=`Correct answer after hint ${s.revealed} · ${round().hints[s.revealed-1].points} points`;
  players.forEach(p=>{
@@ -285,7 +302,15 @@ $("solved").onclick=()=>{
 $("cancelSolve").onclick=()=>$("solveDialog").close();
 $("prevRound").onclick=()=>{if(current>0){current--;answerVisible=false;render()}};
 $("nextRound").onclick=()=>{if(current<game.length-1){current++;answerVisible=false;render()}};
-$("toggleRounds").onclick=()=>$("roundSidebar").classList.toggle("open");
+$("toggleRounds").onclick=()=>{
+ const sidebar=$("roundSidebar");
+ const opening=!sidebar.classList.contains("open");
+ if(opening){
+   const list=$("roundList");
+   if(!list.children.length)render();
+   sidebar.classList.add("open");
+ }else sidebar.classList.remove("open");
+};
 const answerButton=$("toggleAnswer");
 const revealAnswer=()=>{if(!answerVisible){answerVisible=true;render()}};
 const concealAnswer=()=>{if(answerVisible){answerVisible=false;render()}};
