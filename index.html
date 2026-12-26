@@ -9,7 +9,7 @@
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Hint Game">
-<title>Hint & Answer</title>
+<title>Hint &amp; Answer</title>
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--panel2:#1d2942;--line:#2d3a56;--text:#f4f6fb;--muted:#aab5ca;--accent:#8bafff;--good:#55d6a2;--bad:#ff8b8b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
@@ -171,7 +171,7 @@ function normalize(data){
   if(n!==hints.length)throw Error(`Question ${i+1}: numberOfHints must match hints.length.`);
   if(!Number.isInteger(g)||g<1)throw Error(`Question ${i+1}: guessesAllowed must be a positive integer.`);
   if(!String(r.answer??"").trim())throw Error(`Question ${i+1}: answer is missing.`);
-  return {hints:normalized,guessesAllowed:g,answer:String(r.answer),title:r.title?String(r.title):`Question ${i+1}`};
+  return {hints:normalized,guessesAllowed:g,answer:String(r.answer),title:r.title?String(r.title).replace(/\bround\b/gi,"Question"):`Question ${i+1}`};
  });
  return normalized;
 }
@@ -235,15 +235,23 @@ $("solved").onclick=()=>{
    currentState.earned=round().hints[currentState.revealed-1].points;
    scores[p]+=currentState.earned;
    $("solveDialog").close();
-   render();
-   if(roundStates.every(x=>x.done))finish();
+   if(roundStates.every(x=>x.done)){
+    render();
+    finish();
+   } else if(current<game.length-1){
+    current++;
+    $("hideAnswer").checked=true;
+    render();
+   } else {
+    render();
+   }
   };
   $("solverChoices").append(b);
  });
  $("solveDialog").showModal();
 };
 $("cancelSolve").onclick=()=>$("solveDialog").close();
-$("skipRound").onclick=()=>{if(!state().done&&confirm("Skip this question? No points will be awarded.")){state().done=true;render();if(roundStates.every(x=>x.done))finish()}};
+$("skipRound").onclick=()=>{if(!state().done&&confirm("Skip this question? No points will be awarded.")){state().done=true;if(roundStates.every(x=>x.done)){render();finish()}else if(current<game.length-1){current++;$("hideAnswer").checked=true;render()}else{render()}}};
 $("prevRound").onclick=()=>{if(current>0){current--;$("hideAnswer").checked=true;render()}};
 $("nextRound").onclick=()=>{if(current<game.length-1){current++;$("hideAnswer").checked=true;render()}};
 $("toggleRounds").onclick=()=>$("roundSidebar").classList.toggle("open");
