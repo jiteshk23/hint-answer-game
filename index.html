@@ -187,12 +187,28 @@ button, .nav-arrow { -webkit-tap-highlight-color: transparent; }
 }
 
 
-.answer-swipe{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:7px 54px;border-radius:14px;background:#805316;color:#fff;font-weight:700;text-align:center;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab}
+.answer-swipe{--swipe-progress:0%;position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:7px 54px;border-radius:14px;background:linear-gradient(90deg,#17734f 0%,#17734f var(--swipe-progress),#805316 var(--swipe-progress),#805316 100%);background-size:100% 100%;color:#fff;font-weight:700;text-align:center;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:background 90ms linear,filter 120ms ease}
 .answer-swipe-track{position:absolute;inset:4px;border:1px solid #ffffff35;border-radius:11px;pointer-events:none}
 .answer-swipe-label{position:relative;z-index:1;font-size:clamp(12px,1.8vh,15px);line-height:1.15;pointer-events:none}
 .answer-swipe-thumb{position:absolute;z-index:2;left:5px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:10px;background:#ffffff30;border:1px solid #ffffff70;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;pointer-events:none;box-shadow:0 2px 6px #0003}
-.answer-swipe.swiping{cursor:grabbing;background:#94631e}
+.answer-swipe.swiping{cursor:grabbing;filter:brightness(1.08)}
 .answer-swipe.complete{background:#16734f}
+.answer-swipe.revealing{
+  background:#fff !important;
+  color:#5b3a0c !important;
+  border:2px solid #fff;
+  box-shadow:0 0 0 3px #f5c46a, 0 0 22px #f5c46a99;
+  transition:background-color .12s ease,color .12s ease,border-color .12s ease,box-shadow .12s ease;
+}
+.answer-swipe.revealing .answer-swipe-label{color:#5b3a0c !important}
+.answer-swipe.revealing .answer-swipe-thumb{
+  background:#805316;
+  color:#fff;
+  border-color:#5b3a0c;
+  box-shadow:0 0 0 2px #fff,0 2px 7px #0005;
+}
+.answer-swipe:not(.revealing){transition:background-color .16s ease,color .16s ease,border-color .16s ease,box-shadow .16s ease}
+.answer-swipe:not(.revealing) .answer-swipe-thumb{transition:background-color .16s ease,color .16s ease,border-color .16s ease}
 .answer-swipe:focus-visible{outline:3px solid #a78bfa;outline-offset:3px}
 @media(max-height:650px){.answer-swipe{min-height:30px;padding:5px 44px}.answer-swipe-thumb{width:26px;height:26px;font-size:23px}.answer-swipe-label{font-size:11px}}
 
@@ -225,36 +241,184 @@ button, .nav-arrow { -webkit-tap-highlight-color: transparent; }
 }
 
 
-/* Keep the jump-drawer control at the far left of the question heading. */
-body:has(#play:not(.hidden)) .round-top{
-  display:flex !important;
-  flex-direction:row !important;
-  flex-wrap:nowrap !important;
-  align-items:center !important;
-  justify-content:flex-start !important;
-  gap:10px !important;
-  width:100% !important;
-  text-align:left !important;
+/* Hint and answer use the exact same fixed viewport; content length never moves controls. */
+@supports(height:100dvh){
+ body:has(#play:not(.hidden)) .hint{
+   box-sizing:border-box;
+   flex:0 0 clamp(96px,16dvh,144px);
+   height:clamp(96px,16dvh,144px);
+   min-height:clamp(96px,16dvh,144px);
+   max-height:clamp(96px,16dvh,144px);
+   overflow-y:auto;
+   overflow-x:hidden;
+ }
+ body:has(#play:not(.hidden)) .hint.answer-revealed{
+   box-sizing:border-box;
+   flex:0 0 clamp(96px,16dvh,144px);
+   height:clamp(96px,16dvh,144px);
+   min-height:clamp(96px,16dvh,144px);
+   max-height:clamp(96px,16dvh,144px);
+   display:flex;
+   align-items:center;
+   justify-content:center;
+   text-align:center;
+   font-weight:400;
+ }
 }
-body:has(#play:not(.hidden)) .round-top .sidebar-toggle{
-  display:inline-flex !important;
-  flex:0 0 clamp(38px,5dvh,44px) !important;
-  width:clamp(38px,5dvh,44px) !important;
-  min-width:clamp(38px,5dvh,44px) !important;
-  max-width:clamp(38px,5dvh,44px) !important;
-  height:clamp(38px,5dvh,44px) !important;
-  min-height:clamp(38px,5dvh,44px) !important;
-  margin:0 !important;
-  align-self:center !important;
-  order:0 !important;
+
+
+/* Gameplay layout: fixed 1:2:3 vertical allocation.
+   Header stays at the top, the hint/answer gets a stable middle viewport,
+   and every game control is grouped and anchored at the bottom. */
+@supports (height:100dvh) {
+  body:has(#play:not(.hidden)) #gameLayout main>.panel.stack {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:minmax(0,1fr) minmax(0,2fr) minmax(0,3fr) !important;
+    gap:clamp(5px,.8dvh,9px) !important;
+    height:100% !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+  }
+  body:has(#play:not(.hidden)) .game-header-region {
+    grid-row:1;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+    gap:clamp(5px,.8dvh,9px);
+  }
+  body:has(#play:not(.hidden)) .round-top {
+    display:flex !important;
+    flex-direction:row !important;
+    flex-wrap:nowrap !important;
+    justify-content:flex-start !important;
+    align-items:center !important;
+    gap:10px !important;
+    min-height:0;
+    width:100%;
+    text-align:left !important;
+  }
+  body:has(#play:not(.hidden)) .round-top .sidebar-toggle {
+    flex:0 0 clamp(38px,5dvh,44px) !important;
+    width:clamp(38px,5dvh,44px) !important;
+    min-width:clamp(38px,5dvh,44px) !important;
+    height:clamp(38px,5dvh,44px) !important;
+    min-height:clamp(38px,5dvh,44px) !important;
+    margin:0 !important;
+  }
+  body:has(#play:not(.hidden)) .round-top strong {
+    flex:1 1 auto !important;
+    min-width:0;
+    text-align:left !important;
+    font-size:clamp(13px,2.2dvh,19px);
+    line-height:1.12;
+  }
+  body:has(#play:not(.hidden)) .round-metrics {
+    min-height:0;
+    margin:0;
+    gap:clamp(4px,.8vw,8px);
+  }
+  body:has(#play:not(.hidden)) .metric-chip {
+    min-height:0;
+    padding:clamp(5px,.9dvh,8px) clamp(6px,1vw,10px);
+    gap:2px;
+  }
+  body:has(#play:not(.hidden)) .metric-label {
+    font-size:clamp(7px,1.15dvh,10px);
+  }
+  body:has(#play:not(.hidden)) .metric-chip strong {
+    font-size:clamp(11px,1.8dvh,15px);
+  }
+  body:has(#play:not(.hidden)) .scoring-chip strong {
+    font-size:clamp(10px,1.6dvh,14px);
+  }
+  body:has(#play:not(.hidden)) .game-hint-region {
+    grid-row:2;
+    min-height:0;
+    display:flex;
+    flex-direction:column;
+    gap:clamp(5px,.8dvh,8px);
+    overflow:hidden;
+  }
+  body:has(#play:not(.hidden)) .game-hint-region .hint {
+    box-sizing:border-box;
+    flex:1 1 0;
+    width:100%;
+    height:auto !important;
+    min-height:0 !important;
+    max-height:none !important;
+    margin:0;
+    overflow:auto;
+    font-size:clamp(13px,2.15dvh,18px);
+    line-height:1.3;
+    padding:clamp(8px,1.4dvh,14px);
+  }
+  body:has(#play:not(.hidden)) .game-hint-region .hint.answer-revealed {
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    text-align:center;
+    font-weight:400;
+    font-size:clamp(20px,4dvh,34px);
+    padding:10px;
+  }
+  body:has(#play:not(.hidden)) .game-hint-region #hintPoints {
+    flex:0 0 auto;
+    min-height:1.25em;
+    max-height:2.5em;
+    height:auto;
+    margin:0;
+    line-height:1.2;
+    font-size:clamp(10px,1.55dvh,13px);
+    overflow:hidden;
+  }
+  body:has(#play:not(.hidden)) .game-controls-region {
+    grid-row:3;
+    min-height:0;
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    grid-template-rows:repeat(6,minmax(0,1fr));
+    gap:clamp(4px,.65dvh,7px);
+    align-content:stretch;
+  }
+  body:has(#play:not(.hidden)) .game-controls-region .hint-toolbar,
+  body:has(#play:not(.hidden)) .game-controls-region .question-nav {
+    min-height:0;
+    height:100%;
+    margin:0;
+    gap:clamp(4px,.8vw,8px);
+  }
+  body:has(#play:not(.hidden)) .game-controls-region .hint-toolbar button,
+  body:has(#play:not(.hidden)) .game-controls-region .question-nav button,
+  body:has(#play:not(.hidden)) .game-controls-region > button,
+  body:has(#play:not(.hidden)) .game-controls-region .answer-swipe {
+    box-sizing:border-box;
+    min-height:0 !important;
+    height:100%;
+    max-height:none;
+    padding:4px 6px;
+    font-size:clamp(11px,1.8dvh,15px);
+    line-height:1.1;
+  }
+  body:has(#play:not(.hidden)) .game-controls-region .question-actions {
+    display:contents;
+  }
+  body:has(#play:not(.hidden)) .game-controls-region .answer-swipe {
+    width:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
 }
-body:has(#play:not(.hidden)) .round-top #roundTitle{
-  display:block !important;
-  flex:1 1 auto !important;
-  min-width:0 !important;
-  margin:0 !important;
-  text-align:left !important;
-  order:1 !important;
+@media(max-height:650px) {
+  body:has(#play:not(.hidden)) #gameLayout main>.panel.stack {
+    padding:5px !important;
+    gap:3px !important;
+  }
+  body:has(#play:not(.hidden)) .game-controls-region {
+    gap:3px;
+  }
 }
 
 </style>
@@ -295,33 +459,35 @@ body:has(#play:not(.hidden)) .round-top #roundTitle{
     </aside>
     <main>
       <div class="panel stack">
-        <div class="round-top">
-          <button class="secondary sidebar-toggle" id="toggleRounds" type="button" aria-expanded="false" aria-controls="roundSidebar" aria-label="Jump to question">☰</button>
-          <strong id="roundTitle">Question 1 of 1 (0 solved)</strong>
-        </div>
-        <div class="round-metrics" aria-label="Hint and scoring status">
-          <div class="metric-chip viewing-chip">
-            <span class="metric-label">CURRENTLY VIEWING</span>
-            <strong id="hintPosition">1 / 1</strong>
+        <div class="game-header-region">
+          <div class="round-top">
+            <button class="secondary sidebar-toggle" id="toggleRounds" type="button" aria-expanded="false" aria-controls="roundSidebar" aria-label="Jump to question">☰</button>
+            <strong id="roundTitle">Question 1 of 1 (0 solved)</strong>
           </div>
-          <div class="metric-chip scoring-chip">
-            <span class="metric-label">SCORE BASIS</span>
-            <strong><span id="pointsNow">—</span> pts · hint <span id="scoringHint">—</span></strong>
+          <div class="round-metrics" aria-label="Hint and scoring status">
+            <div class="metric-chip viewing-chip">
+              <span class="metric-label">CURRENTLY VIEWING</span>
+              <strong id="hintPosition">1 / 1</strong>
+            </div>
+            <div class="metric-chip scoring-chip">
+              <span class="metric-label">SCORE BASIS</span>
+              <strong><span id="pointsNow">—</span> pts · hint <span id="scoringHint">—</span></strong>
+            </div>
           </div>
         </div>
-        <div>
+        <div class="game-hint-region">
           <div class="hint" id="hintText">Press “Next” to begin.</div>
           <div class="small muted" id="hintPoints"></div>
         </div>
-        <div class="hint-toolbar">
-          <button class="secondary" id="prevHint"><span class="nav-arrow" aria-hidden="true">←</span><span>Prev hint</span></button>
-          <button class="primary" id="nextHint"><span>Next hint</span><span class="nav-arrow" aria-hidden="true">→</span></button>
-        </div>
-        <div class="question-nav">
-          <button class="secondary" id="prevRound"><span class="nav-arrow" aria-hidden="true">←</span><span>Prev question</span></button>
-          <button class="secondary" id="nextRound"><span>Next question</span><span class="nav-arrow" aria-hidden="true">→</span></button>
-        </div>
-        <div class="question-actions">
+        <div class="game-controls-region">
+          <div class="hint-toolbar">
+            <button class="secondary" id="prevHint"><span class="nav-arrow" aria-hidden="true">←</span><span>Prev hint</span></button>
+            <button class="primary" id="nextHint"><span>Next hint</span><span class="nav-arrow" aria-hidden="true">→</span></button>
+          </div>
+          <div class="question-nav">
+            <button class="secondary" id="prevRound"><span class="nav-arrow" aria-hidden="true">←</span><span>Prev question</span></button>
+            <button class="secondary" id="nextRound"><span>Next question</span><span class="nav-arrow" aria-hidden="true">→</span></button>
+          </div>
           <div class="answer-swipe" id="toggleAnswer" role="button" tabindex="0"
                aria-label="Swipe left to right to reveal the answer">
             <span class="answer-swipe-track" aria-hidden="true"></span>
@@ -330,8 +496,8 @@ body:has(#play:not(.hidden)) .round-top #roundTitle{
           </div>
           <button class="success" id="solved">Give score</button>
           <button class="score-action" id="scoreButton">Show scoreboard</button>
+          <button class="danger end-action" id="endGame">End game</button>
         </div>
-        <button class="danger end-action" id="endGame">End game</button>
 
       </div>
     </main>
@@ -531,7 +697,8 @@ let answerSwipeStartX=0, answerSwipeOffset=0, answerSwipePointer=null, swipeAnsw
 const resetAnswerSwipe=()=>{
  answerSwipeOffset=0;
  answerThumb.style.left="5px";
- answerButton.classList.remove("swiping","complete");
+ answerButton.style.setProperty("--swipe-progress","0%");
+ answerButton.classList.remove("swiping","complete","revealing");
  answerButton.querySelector(".answer-swipe-label").textContent="Swipe right to show answer";
  answerButton.setAttribute("aria-label","Swipe left to right to reveal the answer");
 };
@@ -539,6 +706,7 @@ const setSwipeAnswer=shown=>{
  if(swipeAnswerShown===shown) return;
  swipeAnswerShown=shown;
  answerVisible=shown;
+ answerButton.classList.toggle("revealing",shown);
  const r=round(),s=state(),idx=s.viewHint||s.revealed,visible=s.revealed;
  const hintEl=$("hintText");
  hintEl.textContent=shown?r.answer:(visible?r.hints[idx-1].hint:"No hint available.");
@@ -559,6 +727,8 @@ answerButton.addEventListener("pointermove",e=>{
  const max=Math.max(1,answerButton.clientWidth-answerThumb.offsetWidth-10);
  answerSwipeOffset=Math.max(0,Math.min(max,e.clientX-answerSwipeStartX));
  answerThumb.style.left=(5+answerSwipeOffset)+"px";
+ const progress=Math.min(100,(answerSwipeOffset/max)*100);
+ answerButton.style.setProperty("--swipe-progress",progress+"%");
  const reached=answerSwipeOffset>=max*.82;
  setSwipeAnswer(reached);
 });
