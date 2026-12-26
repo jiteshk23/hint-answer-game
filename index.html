@@ -85,17 +85,17 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 </section>
 <section id="play" class="hidden">
   <div class="row" style="margin-bottom:10px">
-    <button class="secondary sidebar-toggle fit" id="toggleRounds">☰ Rounds</button>
+    <button class="secondary sidebar-toggle fit" id="toggleRounds">☰ Questions</button>
     <div class="muted small" id="gameProgress"></div>
     <button class="danger fit" id="endGame">End game</button>
   </div>
   <div id="gameLayout">
     <aside class="sidebar panel" id="roundSidebar">
-      <h3>JUMP TO ROUND</h3><div class="round-list" id="roundList"></div>
+      <h3>JUMP TO QUESTION</h3><div class="round-list" id="roundList"></div>
     </aside>
     <main>
       <div class="panel stack">
-        <div class="round-top"><strong id="roundTitle">Round 1</strong><span class="small muted" id="roundState"></span></div>
+        <div class="round-top"><strong id="roundTitle">Question 1</strong><span class="small muted" id="roundState"></span></div>
         <div class="row">
           <div class="stat"><span class="small muted">Hints revealed</span><strong id="hintCount">0 / 0</strong></div>
           <div class="stat"><span class="small muted">Guesses left</span><strong id="guessesLeft">0</strong></div>
@@ -119,12 +119,12 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
         <h3>MODERATOR ACTIONS</h3>
         <div class="actions">
           <button class="success" id="solved">✓ Solved</button>
-          <button class="warning" id="skipRound">Skip round</button>
-          <button class="secondary" id="nextRound">Next round →</button>
+          <button class="warning" id="skipRound">Skip question</button>
+          <button class="secondary" id="nextRound">Next question →</button>
         </div>
 
       </div>
-      <div class="row"><button class="secondary" id="prevRound">← Previous round</button><button class="secondary" id="scoreButton">Scoreboard</button></div>
+      <div class="row"><button class="secondary" id="prevRound">← Previous question</button><button class="secondary" id="scoreButton">Scoreboard</button></div>
     </main>
   </div>
 </section>
@@ -157,27 +157,27 @@ try {
 } catch(e) {}
 $("addPlayer").addEventListener("click",()=>addPlayer());
 function normalize(data){
- if(!Array.isArray(data)||!data.length)throw Error("The JSON root must be a non-empty list of rounds.");
+ if(!Array.isArray(data)||!data.length)throw Error("The JSON root must be a non-empty list of questions.");
  return data.map((r,i)=>{
   const hints=r.hints||r.hintTuples||r.hint_tuples;
-  if(!Array.isArray(hints)||!hints.length)throw Error(`Round ${i+1}: hints must be a non-empty list.`);
+  if(!Array.isArray(hints)||!hints.length)throw Error(`Question ${i+1}: hints must be a non-empty list.`);
   const normalized=hints.map((h,j)=>{
    if(Array.isArray(h))return {hint:String(h[0]??""),points:Number(h[1])};
    return {hint:String(h.hint??""),points:Number(h.points)};
   });
-  if(normalized.some(h=>!h.hint.trim()||!Number.isFinite(h.points)))throw Error(`Round ${i+1}: each hint needs text and numeric points.`);
+  if(normalized.some(h=>!h.hint.trim()||!Number.isFinite(h.points)))throw Error(`Question ${i+1}: each hint needs text and numeric points.`);
   const n=Number(r.numberOfHints??r.number_of_hints??hints.length);
   const g=Number(r.guessesAllowed??r.guesses_allowed);
-  if(n!==hints.length)throw Error(`Round ${i+1}: numberOfHints must match hints.length.`);
-  if(!Number.isInteger(g)||g<1)throw Error(`Round ${i+1}: guessesAllowed must be a positive integer.`);
-  if(!String(r.answer??"").trim())throw Error(`Round ${i+1}: answer is missing.`);
-  return {hints:normalized,guessesAllowed:g,answer:String(r.answer),title:r.title?String(r.title):`Round ${i+1}`};
+  if(n!==hints.length)throw Error(`Question ${i+1}: numberOfHints must match hints.length.`);
+  if(!Number.isInteger(g)||g<1)throw Error(`Question ${i+1}: guessesAllowed must be a positive integer.`);
+  if(!String(r.answer??"").trim())throw Error(`Question ${i+1}: answer is missing.`);
+  return {hints:normalized,guessesAllowed:g,answer:String(r.answer),title:r.title?String(r.title):`Question ${i+1}`};
  });
  return normalized;
 }
 $("jsonFile").addEventListener("change",async e=>{
  const file=e.target.files[0];if(!file)return;
- try{const parsed=JSON.parse(await file.text());game=normalize(parsed);loadedName=file.name;$("fileStatus").textContent=`✓ ${file.name} — ${game.length} rounds loaded.`;$("startGame").disabled=false}
+ try{const parsed=JSON.parse(await file.text());game=normalize(parsed);loadedName=file.name;$("fileStatus").textContent=`✓ ${file.name} — ${game.length} questions loaded.`;$("startGame").disabled=false}
  catch(err){game=[];$("startGame").disabled=true;$("fileStatus").textContent="Error: "+err.message}
 });
 function show(id){$("setup").classList.toggle("hidden",id!=="setup");$("play").classList.toggle("hidden",id!=="play");$("results").classList.toggle("hidden",id!=="results")}
@@ -187,13 +187,13 @@ $("startGame").onclick=()=>{
  if(new Set(players.map(x=>x.toLowerCase())).size!==players.length){alert("Player names must be unique.");return}
  scores=Object.fromEntries(players.map(p=>[p,0]));
  roundStates=game.map(r=>({revealed:0,guesses:0,done:false,solvedBy:null,earned:0,missedAfterHint:0}));
- current=0;$("headerStatus").textContent=`${game.length} rounds loaded`;show("play");render();
+ current=0;$("hideAnswer").checked=true;$("headerStatus").textContent=`${game.length} questions loaded`;show("play");render();
 };
 function state(){return roundStates[current]}function round(){return game[current]}
 function render(){
  const s=state(),r=round(),visible=s.revealed,idx=s.viewHint||visible;
  $("roundTitle").textContent=`${r.title} · ${current+1}/${game.length}`;
- $("gameProgress").textContent=`${game.filter((_,i)=>roundStates[i].done).length} of ${game.length} rounds completed`;
+ $("gameProgress").textContent=`${game.filter((_,i)=>roundStates[i].done).length} of ${game.length} questions completed`;
  $("roundState").textContent=s.done?(s.solvedBy?`Solved by ${s.solvedBy}`:"Skipped"):"In progress";
  $("hintCount").textContent=`${visible} / ${r.hints.length}`;
  $("guessesLeft").textContent=Math.max(0,r.guessesAllowed-s.guesses);
@@ -207,9 +207,9 @@ function render(){
  $("solved").disabled=s.done||visible===0||s.guesses>=visible||s.guesses>=r.guessesAllowed;
  $("skipRound").disabled=s.done;
  $("prevRound").disabled=current===0;$("nextRound").disabled=current===game.length-1;
- $("guessStatus").textContent=s.done?(s.solvedBy?`Awarded ${s.earned} points to ${s.solvedBy}.`:"Round skipped."):`${s.guesses} guess(es) used. ${visible>s.guesses?"A guess is available for this hint. Tap Show next hint to record an incorrect guess and continue.":visible===0?"Reveal the first hint to begin.":"No guess remains for the current hint."}`;
+ $("guessStatus").textContent=s.done?(s.solvedBy?`Awarded ${s.earned} points to ${s.solvedBy}.`:"Question skipped."):`${s.guesses} guess(es) used. ${visible>s.guesses?"A guess is available for this hint. Tap Show next hint to record an incorrect guess and continue.":visible===0?"Reveal the first hint to begin.":"No guess remains for the current hint."}`;
  $("roundList").innerHTML="";
- roundStates.forEach((rs,i)=>{const b=document.createElement("button");b.textContent=i+1;b.className=(i===current?"active ":"")+(rs.done?"done":"");b.onclick=()=>{current=i;render();$("roundSidebar").classList.remove("open")};$("roundList").append(b)});
+ roundStates.forEach((rs,i)=>{const b=document.createElement("button");b.textContent=i+1;b.className=(i===current?"active ":"")+(rs.done?"done":"");b.onclick=()=>{current=i;$("hideAnswer").checked=true;render();$("roundSidebar").classList.remove("open")};$("roundList").append(b)});
 }
 $("nextHint").onclick=()=>{
  const s=state(),r=round();
@@ -243,14 +243,14 @@ $("solved").onclick=()=>{
  $("solveDialog").showModal();
 };
 $("cancelSolve").onclick=()=>$("solveDialog").close();
-$("skipRound").onclick=()=>{if(!state().done&&confirm("Skip this round? No points will be awarded.")){state().done=true;render();if(roundStates.every(x=>x.done))finish()}};
-$("prevRound").onclick=()=>{if(current>0){current--;render()}};
-$("nextRound").onclick=()=>{if(current<game.length-1){current++;render()}};
+$("skipRound").onclick=()=>{if(!state().done&&confirm("Skip this question? No points will be awarded.")){state().done=true;render();if(roundStates.every(x=>x.done))finish()}};
+$("prevRound").onclick=()=>{if(current>0){current--;$("hideAnswer").checked=true;render()}};
+$("nextRound").onclick=()=>{if(current<game.length-1){current++;$("hideAnswer").checked=true;render()}};
 $("toggleRounds").onclick=()=>$("roundSidebar").classList.toggle("open");
 $("hideAnswer").onchange=()=>render();
 $("endGame").onclick=()=>{if(confirm("End the game and show the scoreboard?"))finish()};
 $("scoreButton").onclick=()=>finish(false);
-function finish(allDone=true){$("finishMessage").textContent=allDone?"All rounds are complete.":"Scoreboard (game can be resumed).";const sorted=players.map(p=>({p,score:scores[p]})).sort((a,b)=>b.score-a.score);$("scoreboard").innerHTML="";sorted.forEach((x,i)=>{const d=document.createElement("div");d.className="score-row";d.innerHTML=`<span>${i+1}. ${escapeHtml(x.p)}</span><strong>${x.score} pts</strong>`;$("scoreboard").append(d)});show("results")}
+function finish(allDone=true){$("finishMessage").textContent=allDone?"All questions are complete.":"Scoreboard (game can be resumed).";const sorted=players.map(p=>({p,score:scores[p]})).sort((a,b)=>b.score-a.score);$("scoreboard").innerHTML="";sorted.forEach((x,i)=>{const d=document.createElement("div");d.className="score-row";d.innerHTML=`<span>${i+1}. ${escapeHtml(x.p)}</span><strong>${x.score} pts</strong>`;$("scoreboard").append(d)});show("results")}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("backToGame").onclick=()=>{show("play");render()};
 $("newGame").onclick=()=>{if(confirm("Start a new game? Current scores will be cleared.")){show("setup");$("headerStatus").textContent="Offline game"}};
@@ -280,6 +280,7 @@ function restoreSession() {
     game = saved.game; players = saved.players; scores = saved.scores || {};
     roundStates = saved.roundStates; current = Math.min(Math.max(0, saved.current || 0), game.length - 1);
     loadedName = saved.loadedName || "Saved game";
+    $("hideAnswer").checked = true;
     $("headerStatus").textContent = loadedName;
     show("play"); render();
     return true;
