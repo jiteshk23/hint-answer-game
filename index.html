@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#111827">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hint Game">
+<title>Hint & Answer</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--panel2:#1d2942;--line:#2d3a56;--text:#f4f6fb;--muted:#aab5ca;--accent:#8bafff;--good:#55d6a2;--bad:#ff8b8b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 15px;background:var(--accent);color:#10182b;font-weight:700;cursor:pointer;min-height:44px}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#71343d;color:white}button:disabled{opacity:.38;cursor:not-allowed}
+input[type=text],input[type=number]{width:100%;background:#0d1527;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px}
+label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}.app{max-width:850px;margin:auto;padding:env(safe-area-inset-top) 16px calc(22px + env(safe-area-inset-bottom))}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:18px}h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px;color:var(--muted)}
+.muted{color:var(--muted)}.small{font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}.stack{display:grid;gap:12px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}.hidden{display:none!important}
+.player-row{display:flex;gap:8px;align-items:center}.player-row input{flex:1}.player-row button{padding:9px 12px}
+#gameLayout{display:grid;grid-template-columns:1fr;gap:14px}.round-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.round-top strong{font-size:18px}.hint{font-size:20px;line-height:1.5;min-height:92px;display:flex;align-items:center}
+.answer{padding:10px 12px;background:#0d1527;border:1px dashed #536482;border-radius:11px}.answer b{color:var(--good)}
+.stat{background:#0d1527;border-radius:10px;padding:10px;text-align:center;flex:1}.stat strong{display:block;font-size:20px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{width:100%}
+.guess-status{min-height:22px;color:var(--muted);font-size:13px}.player-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.player-pick button{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+.sidebar{display:none}.sidebar.open{display:block}.round-list{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.round-list button{padding:8px 4px;min-height:40px}.round-list button.active{outline:2px solid var(--accent);background:#30446d;color:white}.round-list button.done{background:#20513f;color:white}
+.score-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.score-row:last-child{border:0}
+hr{border:0;border-top:1px solid var(--line);margin:14px 0}
+@media(min-width:700px){#gameLayout{grid-template-columns:220px 1fr}.sidebar{display:block}.sidebar-toggle{display:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header><h1>🎯 Hint & Answer</h1><span class="small muted" id="headerStatus">Offline game</span></header>
+
+<div id="installHelp" class="panel small" style="display:none">
+  <strong>Install this game:</strong> In Safari, tap Share → Add to Home Screen.
+  <button class="secondary" id="dismissInstall" style="margin-top:8px;width:100%">Got it</button>
+</div>
+
+<section id="setup" class="stack">
+  <div class="panel stack" id="resumePanel" style="display:none">
+    <h2>Resume previous game</h2>
+    <p class="muted small">A saved game session was found on this device.</p>
+    <button class="secondary" id="resumeGame">Resume saved game</button>
+    <button class="secondary" id="discardSaved">Discard saved game</button>
+  </div>
+
+  <div class="panel stack">
+    <h2>Set up players</h2>
+    <div id="players"></div>
+    <button class="secondary" id="addPlayer">＋ Add player</button>
+  </div>
+  <div class="panel stack">
+    <h2>Load your game</h2>
+    <p class="muted small">Choose a game JSON file stored on your iPhone. The game runs locally in this page; no account or internet connection is needed.</p>
+    <input id="jsonFile" type="file" accept=".json,application/json">
+    <div id="fileStatus" class="small muted">No game file selected.</div>
+    <button id="startGame" disabled>Start game</button>
+  </div>
+  <div class="panel small muted">Tip: In Safari, use Share → Add to Home Screen to keep a convenient icon. Keep this HTML file and your game JSON saved on the device.</div>
+</section>
+<section id="play" class="hidden">
+  <div class="row" style="margin-bottom:10px">
+    <button class="secondary sidebar-toggle fit" id="toggleRounds">☰ Rounds</button>
+    <div class="muted small" id="gameProgress"></div>
+    <button class="danger fit" id="endGame">End game</button>
+  </div>
+  <div id="gameLayout">
+    <aside class="sidebar panel" id="roundSidebar">
+      <h3>JUMP TO ROUND</h3><div class="round-list" id="roundList"></div>
+    </aside>
+    <main>
+      <div class="panel stack">
+        <div class="round-top"><strong id="roundTitle">Round 1</strong><span class="small muted" id="roundState"></span></div>
+        <div class="row">
+          <div class="stat"><span class="small muted">Hints revealed</span><strong id="hintCount">0 / 0</strong></div>
+          <div class="stat"><span class="small muted">Guesses left</span><strong id="guessesLeft">0</strong></div>
+          <div class="stat"><span class="small muted">Points now</span><strong id="pointsNow">—</strong></div>
+        </div>
+        <div>
+          <h3>CURRENT HINT</h3>
+          <div class="hint" id="hintText">Press “Show next hint” to begin.</div>
+          <div class="small muted" id="hintPoints"></div>
+        </div>
+        <div class="answer" id="answerBox"><b>Moderator answer:</b> <span id="answerText"></span></div>
+        <div class="row">
+          <label class="fit"><input type="checkbox" id="hideAnswer"> Hide answer</label>
+          <span class="small muted" id="guessStatus"></span>
+        </div>
+        <div class="actions">
+          <button class="secondary" id="prevHint">← Previous hint</button>
+          <button id="nextHint">Show next hint →</button>
+        </div>
+        <hr>
+        <h3>MODERATOR ACTIONS</h3>
+        <div class="actions">
+          <button id="solved">✓ Solved</button>
+          <button class="secondary" id="wrongGuess">✕ Wrong guess</button>
+          <button class="secondary" id="skipRound">Skip round</button>
+          <button class="secondary" id="nextRound">Next round →</button>
+        </div>
+        <div id="solvePanel" class="hidden">
+          <hr><h3>Who solved it?</h3><div class="player-pick" id="solverChoices"></div>
+          <button class="secondary" id="cancelSolve" style="margin-top:9px;width:100%">Cancel</button>
+        </div>
+      </div>
+      <div class="row"><button class="secondary" id="prevRound">← Previous round</button><button class="secondary" id="scoreButton">Scoreboard</button></div>
+    </main>
+  </div>
+</section>
+<section id="results" class="hidden">
+  <div class="panel stack"><h2>🏆 Final scoreboard</h2><div class="muted small" id="finishMessage"></div><div id="scoreboard"></div>
+  <div class="row"><button class="secondary" id="backToGame">Back to game</button><button id="newGame">New game</button></div></div>
+</section>
+</div>
+<script>
+(() => {
+const $=id=>document.getElementById(id);
+let players=[], game=[], scores={}, roundStates=[], current=0, loadedName="Game";
+function addPlayer(name=""){const wrap=document.createElement("div");wrap.className="player-row";const input=document.createElement("input");input.type="text";input.placeholder="Player name";input.value=name;const remove=document.createElement("button");remove.className="secondary";remove.textContent="−";remove.onclick=()=>{if($("players").children.length>1)wrap.remove()};wrap.append(input,remove);$("players").append(wrap)}
+addPlayer();addPlayer();
+try {
+  if (localStorage.getItem("hint-answer-game-session-v1")) {
+    $("resumePanel").style.display = "grid";
+    $("resumeGame").onclick = () => restoreSession();
+    $("discardSaved").onclick = () => {
+      localStorage.removeItem("hint-answer-game-session-v1");
+      $("resumePanel").style.display = "none";
+    };
+  }
+} catch(e) {}
+$("addPlayer").addEventListener("click",()=>addPlayer());
+function normalize(data){
+ if(!Array.isArray(data)||!data.length)throw Error("The JSON root must be a non-empty list of rounds.");
+ return data.map((r,i)=>{
+  const hints=r.hints||r.hintTuples||r.hint_tuples;
+  if(!Array.isArray(hints)||!hints.length)throw Error(`Round ${i+1}: hints must be a non-empty list.`);
+  const normalized=hints.map((h,j)=>{
+   if(Array.isArray(h))return {hint:String(h[0]??""),points:Number(h[1])};
+   return {hint:String(h.hint??""),points:Number(h.points)};
+  });
+  if(normalized.some(h=>!h.hint.trim()||!Number.isFinite(h.points)))throw Error(`Round ${i+1}: each hint needs text and numeric points.`);
+  const n=Number(r.numberOfHints??r.number_of_hints??hints.length);
+  const g=Number(r.guessesAllowed??r.guesses_allowed);
+  if(n!==hints.length)throw Error(`Round ${i+1}: numberOfHints must match hints.length.`);
+  if(!Number.isInteger(g)||g<1)throw Error(`Round ${i+1}: guessesAllowed must be a positive integer.`);
+  if(!String(r.answer??"").trim())throw Error(`Round ${i+1}: answer is missing.`);
+  return {hints:normalized,guessesAllowed:g,answer:String(r.answer),title:r.title?String(r.title):`Round ${i+1}`};
+ });
+ return normalized;
+}
+$("jsonFile").addEventListener("change",async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{const parsed=JSON.parse(await file.text());game=normalize(parsed);loadedName=file.name;$("fileStatus").textContent=`✓ ${file.name} — ${game.length} rounds loaded.`;$("startGame").disabled=false}
+ catch(err){game=[];$("startGame").disabled=true;$("fileStatus").textContent="Error: "+err.message}
+});
+function show(id){$("setup").classList.toggle("hidden",id!=="setup");$("play").classList.toggle("hidden",id!=="play");$("results").classList.toggle("hidden",id!=="results")}
+$("startGame").onclick=()=>{
+ players=[...$("players").querySelectorAll("input")].map(x=>x.value.trim()).filter(Boolean);
+ if(!players.length){alert("Add at least one player name.");return}
+ if(new Set(players.map(x=>x.toLowerCase())).size!==players.length){alert("Player names must be unique.");return}
+ scores=Object.fromEntries(players.map(p=>[p,0]));
+ roundStates=game.map(r=>({revealed:0,guesses:0,done:false,solvedBy:null,earned:0,missedAfterHint:0}));
+ current=0;$("headerStatus").textContent=loadedName;show("play");render();
+};
+function state(){return roundStates[current]}function round(){return game[current]}
+function render(){
+ const s=state(),r=round(),visible=s.revealed,idx=s.viewHint||visible;
+ $("roundTitle").textContent=`${r.title} · ${current+1}/${game.length}`;
+ $("gameProgress").textContent=`${game.filter((_,i)=>roundStates[i].done).length} of ${game.length} rounds completed`;
+ $("roundState").textContent=s.done?(s.solvedBy?`Solved by ${s.solvedBy}`:"Skipped"):"In progress";
+ $("hintCount").textContent=`${visible} / ${r.hints.length}`;
+ $("guessesLeft").textContent=Math.max(0,r.guessesAllowed-s.guesses);
+ $("pointsNow").textContent=visible?r.hints[visible-1].points:"—";
+ $("hintText").textContent=visible?r.hints[idx-1].hint:"Press “Show next hint” to begin.";
+ $("hintPoints").textContent=visible?(idx<visible?`Reviewing hint ${idx}; scoring remains locked at hint ${visible} (${r.hints[visible-1].points} points).`:`Scoring value after hint ${visible}: ${r.hints[visible-1].points} point(s)`):"";
+ $("answerText").textContent=r.answer;
+ $("answerBox").classList.toggle("hidden",$("hideAnswer").checked);
+ $("prevHint").disabled=!visible||idx<=1;
+ $("nextHint").disabled=s.done||visible>=r.hints.length||s.guesses>=r.guessesAllowed||s.guesses<visible;
+ $("solved").disabled=s.done||visible===0||s.guesses>=visible||s.guesses>=r.guessesAllowed;
+ $("wrongGuess").disabled=s.done||visible===0||s.guesses>=r.guessesAllowed||s.guesses>=visible;
+ $("skipRound").disabled=s.done;
+ $("prevRound").disabled=current===0;$("nextRound").disabled=current===game.length-1;
+ $("guessStatus").textContent=s.done?(s.solvedBy?`Awarded ${s.earned} points to ${s.solvedBy}.`:"Round skipped."):`${s.guesses} guess(es) used. ${visible>s.guesses?"Make your guess before revealing another hint.":"One guess is available for the current hint."}`;
+ $("roundList").innerHTML="";
+ roundStates.forEach((rs,i)=>{const b=document.createElement("button");b.textContent=i+1;b.className=(i===current?"active ":"")+(rs.done?"done":"");b.onclick=()=>{current=i;render();$("roundSidebar").classList.remove("open")};$("roundList").append(b)});
+ $("solvePanel").classList.add("hidden");
+}
+$("nextHint").onclick=()=>{const s=state();if(!s.done&&s.revealed<round().hints.length&&s.guesses>=s.revealed&&s.guesses<round().guessesAllowed){s.revealed++;s.viewHint=null;render()}};
+$("prevHint").onclick=()=>{const s=state(),idx=s.viewHint||s.revealed;if(idx>1){s.viewHint=idx-1;render()}};
+$("solved").onclick=()=>{if(state().done||!state().revealed)return;$("solverChoices").innerHTML="";players.forEach(p=>{const b=document.createElement("button");b.textContent=p;b.onclick=()=>{const s=state();s.done=true;s.solvedBy=p;s.earned=round().hints[s.revealed-1].points;scores[p]+=s.earned;$("solvePanel").classList.add("hidden");render();if(roundStates.every(x=>x.done))finish()};$("solverChoices").append(b)});$("solvePanel").classList.remove("hidden")};
+$("cancelSolve").onclick=()=>$("solvePanel").classList.add("hidden");
+$("wrongGuess").onclick=()=>{const s=state();if(s.done||!s.revealed)return;s.guesses++;s.viewHint=null;if(s.guesses>=round().guessesAllowed||s.revealed>=round().hints.length){s.done=true}render();if(roundStates.every(x=>x.done))finish()};
+$("skipRound").onclick=()=>{if(!state().done&&confirm("Skip this round? No points will be awarded.")){state().done=true;render();if(roundStates.every(x=>x.done))finish()}};
+$("prevRound").onclick=()=>{if(current>0){current--;render()}};
+$("nextRound").onclick=()=>{if(current<game.length-1){current++;render()}};
+$("toggleRounds").onclick=()=>$("roundSidebar").classList.toggle("open");
+$("hideAnswer").onchange=()=>render();
+$("endGame").onclick=()=>{if(confirm("End the game and show the scoreboard?"))finish()};
+$("scoreButton").onclick=()=>finish(false);
+function finish(allDone=true){$("finishMessage").textContent=allDone?"All rounds are complete.":"Scoreboard (game can be resumed).";const sorted=players.map(p=>({p,score:scores[p]})).sort((a,b)=>b.score-a.score);$("scoreboard").innerHTML="";sorted.forEach((x,i)=>{const d=document.createElement("div");d.className="score-row";d.innerHTML=`<span>${i+1}. ${escapeHtml(x.p)}</span><strong>${x.score} pts</strong>`;$("scoreboard").append(d)});show("results")}
+function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+$("backToGame").onclick=()=>{show("play");render()};
+$("newGame").onclick=()=>{if(confirm("Start a new game? Current scores will be cleared.")){show("setup");$("headerStatus").textContent="Offline game"}};
+
+// PWA install + offline registration
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  window.addEventListener("load", () => navigator.serviceWorker.register("./service-worker.js").catch(()=>{}));
+}
+
+// Persist active game state locally so reloads do not erase a session.
+const STORAGE_KEY = "hint-answer-game-session-v1";
+function persistSession() {
+  if (!game.length || !players.length || !roundStates.length) return;
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify({
+      game, players, scores, roundStates, current, loadedName
+    }));
+  } catch (e) {}
+}
+function restoreSession() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return false;
+    const saved = JSON.parse(raw);
+    if (!Array.isArray(saved.game) || !Array.isArray(saved.players) ||
+        !Array.isArray(saved.roundStates) || saved.game.length !== saved.roundStates.length) return false;
+    game = saved.game; players = saved.players; scores = saved.scores || {};
+    roundStates = saved.roundStates; current = Math.min(Math.max(0, saved.current || 0), game.length - 1);
+    loadedName = saved.loadedName || "Saved game";
+    $("headerStatus").textContent = loadedName;
+    show("play"); render();
+    return true;
+  } catch (e) { return false; }
+}
+const _renderPersist = render;
+render = function(){ _renderPersist(); persistSession(); };
+if (location.protocol.startsWith("http") && !window.matchMedia("(display-mode: standalone)").matches) {
+  $("installHelp").style.display = "block";
+  $("dismissInstall").onclick = () => $("installHelp").style.display = "none";
+}
+window.addEventListener("pagehide", persistSession);
+window.addEventListener("beforeunload", persistSession);
+
+})();
+</script>
+</body>
+</html>
