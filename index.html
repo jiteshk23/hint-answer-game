@@ -47,7 +47,7 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;min
 h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px;color:var(--muted)}
 .muted{color:var(--muted)}.small{font-size:13px}.panel{display:block;width:100%;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;min-width:0}.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;max-width:100%;min-width:0;justify-items:stretch;align-content:start}.stack>*{min-width:0;max-width:100%}.panel.stack{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere}.panel.stack>h2,.panel.stack>p,.panel.stack>button,.panel.stack>div{min-width:0;max-width:100%}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:100%;max-width:100%;min-width:0}.row>*{flex:1 1 0;min-width:0}.row .fit{flex:0 0 auto}.hidden{display:none!important}
 #players{display:flex;flex-direction:column;gap:12px;min-width:0;width:100%}.player-row{display:flex;gap:8px;align-items:center;min-width:0;max-width:100%;margin:0}.player-row input{flex:1;min-width:0;width:0}.player-row button{flex:0 0 auto;padding:9px 12px}
-#gameLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:100%;min-width:0}.round-top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.round-top .sidebar-toggle{order:0;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;border-radius:13px;line-height:1}.round-top strong{order:1;font-size:18px;flex:1 1 0;min-width:0}.round-top #gameProgress,.round-top #roundState{display:none!important}.sidebar-toggle{flex:0 0 auto;padding:7px 10px;min-height:34px;line-height:1}.round-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:0}.metric-chip{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:8px 9px;border-radius:10px;border:1px solid #34445f;background:#0d1527;white-space:nowrap;overflow:hidden}.metric-label{font-size:9px;line-height:1.1;letter-spacing:.055em;font-weight:800;color:var(--muted)}.metric-chip strong{font-size:14px;line-height:1.2;color:var(--text);white-space:nowrap}.revealed-chip{border-left:3px solid #60a5fa}.viewing-chip{border-left:3px solid #a78bfa}.scoring-chip{border-left:3px solid #55d6a2}.scoring-chip strong{font-size:12px}@media(max-width:380px){.round-metrics{gap:5px}.metric-chip{padding:7px 6px}.metric-label{font-size:8px}.metric-chip strong{font-size:12px}.scoring-chip strong{font-size:10px}}.metric-separator{opacity:.6}.hint{font-size:18px;line-height:1.4;height:150px;min-height:150px;max-height:150px;overflow-y:auto;overflow-x:hidden;display:block;padding:16px 14px;border-radius:12px;background:#0d1527;border:1px solid #2b3955;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}#hintPoints{display:block;box-sizing:border-box;margin-top:10px;height:40px;min-height:40px;max-height:40px;line-height:1.4;overflow:hidden}
+#gameLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:100%;min-width:0}.round-top{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;justify-content:start;gap:12px;width:100%;text-align:left}.round-top .sidebar-toggle{order:0;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;border-radius:13px;line-height:1}.round-top strong{order:1;font-size:18px;min-width:0;text-align:left}.round-top #gameProgress,.round-top #roundState{display:none!important}.sidebar-toggle{flex:0 0 auto;padding:7px 10px;min-height:34px;line-height:1}.round-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:0}.metric-chip{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:8px 9px;border-radius:10px;border:1px solid #34445f;background:#0d1527;white-space:nowrap;overflow:hidden}.metric-label{font-size:9px;line-height:1.1;letter-spacing:.055em;font-weight:800;color:var(--muted)}.metric-chip strong{font-size:14px;line-height:1.2;color:var(--text);white-space:nowrap}.revealed-chip{border-left:3px solid #60a5fa}.viewing-chip{border-left:3px solid #a78bfa}.scoring-chip{border-left:3px solid #55d6a2}.scoring-chip strong{font-size:12px}@media(max-width:380px){.round-metrics{gap:5px}.metric-chip{padding:7px 6px}.metric-label{font-size:8px}.metric-chip strong{font-size:12px}.scoring-chip strong{font-size:10px}}.metric-separator{opacity:.6}.hint{font-size:18px;line-height:1.4;height:150px;min-height:150px;max-height:150px;overflow-y:auto;overflow-x:hidden;display:block;padding:16px 14px;border-radius:12px;background:#0d1527;border:1px solid #2b3955;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}#hintPoints{display:block;box-sizing:border-box;margin-top:10px;height:40px;min-height:40px;max-height:40px;line-height:1.4;overflow:hidden}
 .hint.answer-revealed{background:#30264f;border:2px solid #a78bfa;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:400;font-size:clamp(28px,7vw,38px);line-height:1.2;padding:20px}
 .answer{padding:10px 12px;background:#0d1527;border:1px dashed #536482;border-radius:11px}.answer b{color:var(--good)}
 .row:has(>.stat){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
@@ -136,9 +136,9 @@ button, .nav-arrow { -webkit-tap-highlight-color: transparent; }
     grid-template-rows:auto auto minmax(72px,1fr) auto auto auto auto;
     gap:clamp(4px,.75dvh,8px);overflow:hidden
   }
-  body:has(#play:not(.hidden)) .round-top{min-height:0;flex-wrap:nowrap}
-  body:has(#play:not(.hidden)) .round-top .sidebar-toggle{width:clamp(34px,5dvh,42px);height:clamp(34px,5dvh,42px);min-width:clamp(34px,5dvh,42px);min-height:clamp(34px,5dvh,42px);flex-basis:clamp(34px,5dvh,42px)}
-  body:has(#play:not(.hidden)) .round-top strong{font-size:clamp(14px,2.2dvh,19px);line-height:1.12}
+  body:has(#play:not(.hidden)) .round-top{min-height:0;display:grid;grid-template-columns:clamp(34px,5dvh,42px) minmax(0,1fr);justify-content:start;align-items:center;flex-wrap:nowrap;text-align:left}
+  body:has(#play:not(.hidden)) .round-top .sidebar-toggle{grid-column:1;grid-row:1;justify-self:start;width:clamp(34px,5dvh,42px);height:clamp(34px,5dvh,42px);min-width:clamp(34px,5dvh,42px);min-height:clamp(34px,5dvh,42px);margin:0}
+  body:has(#play:not(.hidden)) .round-top strong{grid-column:2;grid-row:1;font-size:clamp(13px,2.2dvh,19px);line-height:1.12;text-align:left}
   body:has(#play:not(.hidden)) .round-metrics{min-height:0;gap:clamp(4px,.8vw,8px)}
   body:has(#play:not(.hidden)) .metric-chip{padding:clamp(5px,.9dvh,8px) clamp(6px,1vw,10px);gap:2px}
   body:has(#play:not(.hidden)) .metric-label{font-size:clamp(7px,1.15dvh,10px)}
@@ -196,6 +196,34 @@ button, .nav-arrow { -webkit-tap-highlight-color: transparent; }
 .answer-swipe:focus-visible{outline:3px solid #a78bfa;outline-offset:3px}
 @media(max-height:650px){.answer-swipe{min-height:30px;padding:5px 44px}.answer-swipe-thumb{width:26px;height:26px;font-size:23px}.answer-swipe-label{font-size:11px}}
 
+
+/* Compact setup view: fit the resume, player and file controls inside the phone viewport. */
+@supports(height:100dvh){
+ body:has(#setup:not(.hidden)){height:100dvh;min-height:100dvh;overflow:hidden}
+ body:has(#setup:not(.hidden)) .app{height:100dvh;min-height:0;display:flex;flex-direction:column;overflow:hidden;padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom)}
+ body:has(#setup:not(.hidden)) .app-header{flex:0 0 auto;padding:clamp(5px,1dvh,9px) 0;margin-bottom:clamp(5px,1dvh,9px)}
+ body:has(#setup:not(.hidden)) #setup{flex:1 1 0;min-height:0;display:flex;flex-direction:column;gap:clamp(5px,.8dvh,8px);overflow:hidden}
+ body:has(#setup:not(.hidden)) #setup>.panel{margin:0;padding:clamp(7px,1.2dvh,12px);gap:clamp(4px,.7dvh,7px);border-radius:13px;min-height:0;overflow:hidden}
+ body:has(#setup:not(.hidden)) #setup>.panel h2{font-size:clamp(14px,2.1dvh,18px);margin:0 0 2px}
+ body:has(#setup:not(.hidden)) #setup>.panel p{font-size:clamp(10px,1.55dvh,13px);line-height:1.25;margin:0}
+ body:has(#setup:not(.hidden)) #setup>#resumePanel{flex:0 0 auto}
+ body:has(#setup:not(.hidden)) #setup>#resumePanel button{min-height:clamp(32px,5dvh,42px);padding:5px 8px;font-size:clamp(11px,1.7dvh,14px)}
+ body:has(#setup:not(.hidden)) #setup>.panel:has(#players){flex:0 0 auto}
+ body:has(#setup:not(.hidden)) #players{gap:clamp(4px,.7dvh,7px)}
+ body:has(#setup:not(.hidden)) .player-row input{height:clamp(34px,5.3dvh,44px);padding:6px 9px;font-size:clamp(12px,1.8dvh,15px)}
+ body:has(#setup:not(.hidden)) .player-row button{min-height:clamp(34px,5.3dvh,44px);padding:4px 9px}
+ body:has(#setup:not(.hidden)) #addPlayer{min-height:clamp(34px,5.3dvh,44px);padding:5px 8px;font-size:clamp(12px,1.8dvh,15px)}
+ body:has(#setup:not(.hidden)) #setup>.panel:has(#jsonFile){flex:1 1 0;display:flex;flex-direction:column;justify-content:space-between}
+ body:has(#setup:not(.hidden)) #jsonFile{font-size:clamp(10px,1.55dvh,13px)}
+ body:has(#setup:not(.hidden)) #fileStatus{font-size:clamp(10px,1.5dvh,12px)}
+ body:has(#setup:not(.hidden)) #startGame{min-height:clamp(36px,5.5dvh,46px);padding:6px 8px;font-size:clamp(12px,1.8dvh,15px)}
+}
+@media(max-height:700px){
+ body:has(#setup:not(.hidden)) #setup>.panel{padding:6px;gap:3px}
+ body:has(#setup:not(.hidden)) #setup>.panel h2{font-size:14px}
+ body:has(#setup:not(.hidden)) #setup>.panel p{font-size:10px}
+}
+
 </style>
 </head>
 <body>
@@ -225,7 +253,6 @@ button, .nav-arrow { -webkit-tap-highlight-color: transparent; }
     <div id="fileStatus" class="small muted">No game file selected.</div>
     <button class="primary" id="startGame" disabled>Start game</button>
   </div>
-  <div class="panel small muted">Tip: In Safari, use Share → Add to Home Screen to keep a convenient icon. Keep this HTML file and your game JSON saved on the device.</div>
 </section>
 <section id="play" class="hidden">
   <div id="gameLayout">
@@ -349,14 +376,6 @@ function render(){
  const hintEl=$("hintText");
  hintEl.textContent=answerVisible?r.answer:(visible?r.hints[idx-1].hint:"No hint available.");
  hintEl.classList.toggle("answer-revealed",answerVisible);
- const swipeControl=$("toggleAnswer");
- if(swipeControl){
-   swipeControl.classList.toggle("complete",answerVisible);
-   swipeControl.querySelector(".answer-swipe-label").textContent=answerVisible?"Answer revealed":"Swipe right to show answer";
-   swipeControl.setAttribute("aria-label",answerVisible?"Answer revealed":"Swipe left to right to reveal the answer");
-   const thumb=swipeControl.querySelector(".answer-swipe-thumb");
-   if(thumb) thumb.style.left="5px";
- }
  $("hintPoints").textContent=s.done
    ? `Scored ${s.earned} point(s)${s.solvedBy?` for ${s.solvedBy}`:""}. Hint browsing does not change the score.`
    : (visible?(idx<visible?`Reviewing hint ${idx}; scoring remains locked at hint ${visible} (${r.hints[visible-1].points} points).`:`Scoring value after hint ${visible}: ${r.hints[visible-1].points} point(s)`):"");
@@ -475,26 +494,26 @@ document.addEventListener("keydown",e=>{
 });
 const answerButton=$("toggleAnswer");
 const answerThumb=answerButton.querySelector(".answer-swipe-thumb");
-let answerSwipeStartX=0, answerSwipeOffset=0, answerSwipePointer=null;
+let answerSwipeStartX=0, answerSwipeOffset=0, answerSwipePointer=null, swipeAnswerShown=false;
 const resetAnswerSwipe=()=>{
  answerSwipeOffset=0;
  answerThumb.style.left="5px";
- answerButton.classList.remove("swiping");
+ answerButton.classList.remove("swiping","complete");
+ answerButton.querySelector(".answer-swipe-label").textContent="Swipe right to show answer";
+ answerButton.setAttribute("aria-label","Swipe left to right to reveal the answer");
 };
-const completeAnswerSwipe=()=>{
- answerButton.classList.add("complete");
- answerButton.setAttribute("aria-label","Answer revealed. Select the next question to continue.");
- answerButton.querySelector(".answer-swipe-label").textContent="Answer revealed";
- answerVisible=true;
- render();
- // render updates the hint, but does not replace this swipe control.
- answerButton.classList.add("complete");
- answerButton.setAttribute("aria-label","Answer revealed");
- answerButton.querySelector(".answer-swipe-label").textContent="Answer revealed";
- resetAnswerSwipe();
+const setSwipeAnswer=shown=>{
+ if(swipeAnswerShown===shown) return;
+ swipeAnswerShown=shown;
+ answerVisible=shown;
+ const r=round(),s=state(),idx=s.viewHint||s.revealed,visible=s.revealed;
+ const hintEl=$("hintText");
+ hintEl.textContent=shown?r.answer:(visible?r.hints[idx-1].hint:"No hint available.");
+ hintEl.classList.toggle("answer-revealed",shown);
+ answerButton.querySelector(".answer-swipe-label").textContent=shown?"Release to hide answer":"Swipe right to show answer";
 };
 answerButton.addEventListener("pointerdown",e=>{
- if(answerVisible) return;
+ if(answerSwipePointer!==null) return;
  answerSwipePointer=e.pointerId;
  answerSwipeStartX=e.clientX;
  answerSwipeOffset=0;
@@ -504,28 +523,30 @@ answerButton.addEventListener("pointerdown",e=>{
 });
 answerButton.addEventListener("pointermove",e=>{
  if(answerSwipePointer!==e.pointerId) return;
- const max=Math.max(0,answerButton.clientWidth-answerThumb.offsetWidth-10);
+ const max=Math.max(1,answerButton.clientWidth-answerThumb.offsetWidth-10);
  answerSwipeOffset=Math.max(0,Math.min(max,e.clientX-answerSwipeStartX));
  answerThumb.style.left=(5+answerSwipeOffset)+"px";
+ const reached=answerSwipeOffset>=max*.82;
+ setSwipeAnswer(reached);
 });
 const finishAnswerSwipe=e=>{
  if(answerSwipePointer!==e.pointerId) return;
- const max=Math.max(1,answerButton.clientWidth-answerThumb.offsetWidth-10);
- const completed=answerSwipeOffset>=max*.82;
  answerSwipePointer=null;
- if(completed){completeAnswerSwipe()}
- else{resetAnswerSwipe()}
+ setSwipeAnswer(false);
+ resetAnswerSwipe();
 };
 answerButton.addEventListener("pointerup",finishAnswerSwipe);
-answerButton.addEventListener("pointercancel",e=>{
- if(answerSwipePointer===e.pointerId){answerSwipePointer=null;resetAnswerSwipe()}
+answerButton.addEventListener("pointercancel",finishAnswerSwipe);
+answerButton.addEventListener("lostpointercapture",()=>{
+ if(answerSwipePointer!==null){answerSwipePointer=null;setSwipeAnswer(false);resetAnswerSwipe()}
 });
 answerButton.addEventListener("keydown",e=>{
- if((e.key==="Enter"||e.key===" ")&&!answerVisible){
-   e.preventDefault();
-   completeAnswerSwipe();
- }
+ if((e.key==="Enter"||e.key===" ")&&!e.repeat){e.preventDefault();setSwipeAnswer(true)}
 });
+answerButton.addEventListener("keyup",e=>{
+ if(e.key==="Enter"||e.key===" "){e.preventDefault();setSwipeAnswer(false)}
+});
+answerButton.addEventListener("blur",()=>{if(swipeAnswerShown){setSwipeAnswer(false);resetAnswerSwipe()}});
 answerButton.oncontextmenu=e=>e.preventDefault();
 $("endGame").onclick=()=>{if(confirm("End the game and show the scoreboard?"))finish()};
 $("scoreButton").onclick=()=>finish(false);
