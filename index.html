@@ -42,6 +42,14 @@ h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;m
 .stat{background:#0d1527;border-radius:10px;padding:12px 7px;text-align:center;min-width:0;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
 .stat .small{font-size:clamp(11px,3.2vw,14px);line-height:1.2;min-height:32px;display:flex;align-items:center;justify-content:center}
 .stat strong{display:block;font-size:clamp(20px,5.5vw,24px);line-height:1.1}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{width:100%}
+.hint-toolbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+.hint-toolbar button{width:100%;min-width:0;min-height:58px;padding:10px 6px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:clamp(13px,3.5vw,16px)}
+.hint-toolbar .nav-arrow{flex:0 0 auto;font-size:1.05em;line-height:1}
+.question-nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-top:12px}
+.question-nav button{width:100%;min-width:0;min-height:48px;padding:9px 8px;display:flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;font-size:clamp(13px,3.6vw,15px);background:#1c2a42;color:#c4cde0;border:1px solid #34445f;box-shadow:none}
+.question-nav .nav-arrow{flex:0 0 auto;line-height:1}
+button.score-action{background:#6746a5;color:#fff}
+@media(max-width:380px){.hint-toolbar{gap:6px}.hint-toolbar button{font-size:12px;padding:9px 3px}}
 .guess-status{min-height:22px;color:var(--muted);font-size:13px}.player-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.player-pick button{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 .sidebar{display:none}.sidebar.open{display:block}.round-list{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.round-list button{padding:8px 4px;min-height:40px}.round-list button.active{outline:2px solid var(--accent);background:#30446d;color:white}.round-list button.done{background:#20513f;color:white}
 .score-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.score-row:last-child{border:0}
@@ -103,7 +111,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
         </div>
         <div>
           <h3>CURRENT HINT</h3>
-          <div class="hint" id="hintText">Press “Show next hint” to begin.</div>
+          <div class="hint" id="hintText">Press “Next” to begin.</div>
           <div class="small muted" id="hintPoints"></div>
         </div>
         <div class="answer hidden" id="answerBox"><b>Moderator answer:</b> <span id="answerText"></span></div>
@@ -111,20 +119,23 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
           <label class="fit"><input type="checkbox" id="hideAnswer" checked> Hide answer</label>
           <span class="small muted" id="guessStatus"></span>
         </div>
-        <div class="actions">
-          <button class="secondary" id="prevHint">← Previous hint</button>
-          <button class="primary" id="nextHint">Show next hint →</button>
+        <div class="hint-toolbar">
+          <button class="secondary" id="prevHint"><span class="nav-arrow" aria-hidden="true">←</span><span>Prev</span></button>
+          <button class="primary" id="nextHint"><span>Next</span><span class="nav-arrow" aria-hidden="true">→</span></button>
+          <button class="score-action" id="scoreButton">Scoreboard</button>
         </div>
         <hr>
         <h3>MODERATOR ACTIONS</h3>
         <div class="actions">
           <button class="success" id="solved">✓ Solved</button>
           <button class="warning" id="skipRound">Skip question</button>
-          <button class="secondary" id="nextRound">Next question →</button>
+        </div>
+        <div class="question-nav">
+          <button class="secondary" id="prevRound"><span class="nav-arrow" aria-hidden="true">←</span><span>Prev question</span></button>
+          <button class="secondary" id="nextRound"><span>Next question</span><span class="nav-arrow" aria-hidden="true">→</span></button>
         </div>
 
       </div>
-      <div class="row"><button class="secondary" id="prevRound">← Previous question</button><button class="secondary" id="scoreButton">Scoreboard</button></div>
     </main>
   </div>
 </section>
@@ -136,7 +147,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 </dialog>
 <section id="results" class="hidden">
   <div class="panel stack"><h2>🏆 Final scoreboard</h2><div class="muted small" id="finishMessage"></div><div id="scoreboard"></div>
-  <div class="row"><button class="secondary" id="backToGame">Back to game</button><button class="primary" id="newGame">New game</button></div></div>
+  <div class="row"><button class="secondary" id="backToGame">Back to game</button><button class="primary hidden" id="newGame">New game</button></div></div>
 </section>
 </div>
 <script>
@@ -198,7 +209,7 @@ function render(){
  $("hintCount").textContent=`${visible} / ${r.hints.length}`;
  $("guessesLeft").textContent=Math.max(0,r.guessesAllowed-s.guesses);
  $("pointsNow").textContent=visible?r.hints[visible-1].points:"—";
- $("hintText").textContent=visible?r.hints[idx-1].hint:"Press “Show next hint” to begin.";
+ $("hintText").textContent=visible?r.hints[idx-1].hint:"Press “Next” to begin.";
  $("hintPoints").textContent=visible?(idx<visible?`Reviewing hint ${idx}; scoring remains locked at hint ${visible} (${r.hints[visible-1].points} points).`:`Scoring value after hint ${visible}: ${r.hints[visible-1].points} point(s)`):"";
  $("answerText").textContent=r.answer;
  $("answerBox").classList.toggle("hidden",$("hideAnswer").checked);
@@ -207,7 +218,7 @@ function render(){
  $("solved").disabled=s.done||visible===0||s.guesses>=visible||s.guesses>=r.guessesAllowed;
  $("skipRound").disabled=s.done;
  $("prevRound").disabled=current===0;$("nextRound").disabled=current===game.length-1;
- $("guessStatus").textContent=s.done?(s.solvedBy?`Awarded ${s.earned} points to ${s.solvedBy}.`:"Question skipped."):`${s.guesses} guess(es) used. ${visible>s.guesses?"A guess is available for this hint. Tap Show next hint to record an incorrect guess and continue.":visible===0?"Reveal the first hint to begin.":"No guess remains for the current hint."}`;
+ $("guessStatus").textContent=s.done?(s.solvedBy?`Awarded ${s.earned} points to ${s.solvedBy}.`:"Question skipped."):`${s.guesses} guess(es) used. ${visible>s.guesses?"A guess is available for this hint. Tap Next to record an incorrect guess and continue.":visible===0?"Reveal the first hint to begin.":"No guess remains for the current hint."}`;
  $("roundList").innerHTML="";
  roundStates.forEach((rs,i)=>{const b=document.createElement("button");b.textContent=i+1;b.className=(i===current?"active ":"")+(rs.done?"done":"");b.onclick=()=>{current=i;$("hideAnswer").checked=true;render();$("roundSidebar").classList.remove("open")};$("roundList").append(b)});
 }
@@ -258,7 +269,7 @@ $("toggleRounds").onclick=()=>$("roundSidebar").classList.toggle("open");
 $("hideAnswer").onchange=()=>render();
 $("endGame").onclick=()=>{if(confirm("End the game and show the scoreboard?"))finish()};
 $("scoreButton").onclick=()=>finish(false);
-function finish(allDone=true){$("finishMessage").textContent=allDone?"All questions are complete.":"Scoreboard (game can be resumed).";const sorted=players.map(p=>({p,score:scores[p]})).sort((a,b)=>b.score-a.score);$("scoreboard").innerHTML="";sorted.forEach((x,i)=>{const d=document.createElement("div");d.className="score-row";d.innerHTML=`<span>${i+1}. ${escapeHtml(x.p)}</span><strong>${x.score} pts</strong>`;$("scoreboard").append(d)});show("results")}
+function finish(allDone=true){$("finishMessage").textContent=allDone?"All questions are complete.":"Scoreboard (game can be resumed).";$("newGame").classList.toggle("hidden",!allDone);const sorted=players.map(p=>({p,score:scores[p]})).sort((a,b)=>b.score-a.score);$("scoreboard").innerHTML="";sorted.forEach((x,i)=>{const d=document.createElement("div");d.className="score-row";d.innerHTML=`<span>${i+1}. ${escapeHtml(x.p)}</span><strong>${x.score} pts</strong>`;$("scoreboard").append(d)});show("results")}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("backToGame").onclick=()=>{show("play");render()};
 $("newGame").onclick=()=>{if(confirm("Start a new game? Current scores will be cleared.")){show("setup");$("headerStatus").textContent="Offline game"}};
