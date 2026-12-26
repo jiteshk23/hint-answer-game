@@ -13,15 +13,35 @@
 <style>
 :root{color-scheme:dark;--bg:#0b1020;--panel:#151d31;--panel2:#1d2942;--line:#2d3a56;--text:#f4f6fb;--muted:#aab5ca;--accent:#8bafff;--good:#55d6a2;--bad:#ff8b8b}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.45 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
-button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 15px;background:var(--accent);color:#10182b;font-weight:700;cursor:pointer;min-height:44px}button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}button.danger{background:#71343d;color:white}button:disabled{opacity:.38;cursor:not-allowed}
+button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 15px;background:#4263a8;color:white;font-weight:700;cursor:pointer;min-height:44px}
+button.primary{background:#4263a8;color:#fff}
+button.success{background:#16734f;color:#fff}
+button.warning{background:#805316;color:#fff}
+button.danger{background:#963d48;color:#fff}
+button.secondary{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
+button:disabled{opacity:.38;cursor:not-allowed}
+dialog{width:min(92vw,420px);border:1px solid var(--line);border-radius:18px;background:var(--panel);color:var(--text);padding:20px;box-shadow:0 24px 80px #0009}
+dialog::backdrop{background:#000a}
+dialog h2{margin-bottom:6px}
+.dialog-players{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0}
+.dialog-players button{background:#16734f;color:white}
+.dialog-actions{display:flex;gap:9px}
+.dialog-actions button{flex:1}
 input[type=text],input[type=number]{width:100%;background:#0d1527;border:1px solid var(--line);border-radius:10px;color:var(--text);padding:12px}
 label{display:block;color:var(--muted);font-size:13px;margin:0 0 6px}.app{max-width:850px;margin:auto;padding:env(safe-area-inset-top) 16px calc(22px + env(safe-area-inset-bottom))}
-header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:18px}h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px;color:var(--muted)}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);margin-bottom:18px}
+.app-header{min-width:0}
+.app-header h1{font-size:21px;line-height:1.2;white-space:nowrap;flex:0 0 auto}
+#headerStatus{min-width:0;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
+h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px;color:var(--muted)}
 .muted{color:var(--muted)}.small{font-size:13px}.panel{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0}.stack{display:grid;gap:12px}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.row .fit{flex:0 0 auto}.hidden{display:none!important}
 .player-row{display:flex;gap:8px;align-items:center}.player-row input{flex:1}.player-row button{padding:9px 12px}
 #gameLayout{display:grid;grid-template-columns:1fr;gap:14px}.round-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.round-top strong{font-size:18px}.hint{font-size:20px;line-height:1.5;min-height:92px;display:flex;align-items:center}
 .answer{padding:10px 12px;background:#0d1527;border:1px dashed #536482;border-radius:11px}.answer b{color:var(--good)}
-.stat{background:#0d1527;border-radius:10px;padding:10px;text-align:center;flex:1}.stat strong{display:block;font-size:20px}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{width:100%}
+.row:has(>.stat){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
+.stat{background:#0d1527;border-radius:10px;padding:12px 7px;text-align:center;min-width:0;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
+.stat .small{font-size:clamp(11px,3.2vw,14px);line-height:1.2;min-height:32px;display:flex;align-items:center;justify-content:center}
+.stat strong{display:block;font-size:clamp(20px,5.5vw,24px);line-height:1.1}.actions{display:grid;grid-template-columns:1fr 1fr;gap:9px}.actions button{width:100%}
 .guess-status{min-height:22px;color:var(--muted);font-size:13px}.player-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.player-pick button{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
 .sidebar{display:none}.sidebar.open{display:block}.round-list{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}.round-list button{padding:8px 4px;min-height:40px}.round-list button.active{outline:2px solid var(--accent);background:#30446d;color:white}.round-list button.done{background:#20513f;color:white}
 .score-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.score-row:last-child{border:0}
@@ -31,7 +51,10 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
 </head>
 <body>
 <div class="app">
-<header><h1>🎯 Hint & Answer</h1><span class="small muted" id="headerStatus">Offline game</span></header>
+<header class="app-header">
+  <h1>🎯 Hint &amp; Answer</h1>
+  <span class="small muted" id="headerStatus">Offline game</span>
+</header>
 
 <div id="installHelp" class="panel small" style="display:none">
   <strong>Install this game:</strong> In Safari, tap Share → Add to Home Screen.
@@ -56,7 +79,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
     <p class="muted small">Choose a game JSON file stored on your iPhone. The game runs locally in this page; no account or internet connection is needed.</p>
     <input id="jsonFile" type="file" accept=".json,application/json">
     <div id="fileStatus" class="small muted">No game file selected.</div>
-    <button id="startGame" disabled>Start game</button>
+    <button class="primary" id="startGame" disabled>Start game</button>
   </div>
   <div class="panel small muted">Tip: In Safari, use Share → Add to Home Screen to keep a convenient icon. Keep this HTML file and your game JSON saved on the device.</div>
 </section>
@@ -83,35 +106,37 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
           <div class="hint" id="hintText">Press “Show next hint” to begin.</div>
           <div class="small muted" id="hintPoints"></div>
         </div>
-        <div class="answer" id="answerBox"><b>Moderator answer:</b> <span id="answerText"></span></div>
+        <div class="answer hidden" id="answerBox"><b>Moderator answer:</b> <span id="answerText"></span></div>
         <div class="row">
-          <label class="fit"><input type="checkbox" id="hideAnswer"> Hide answer</label>
+          <label class="fit"><input type="checkbox" id="hideAnswer" checked> Hide answer</label>
           <span class="small muted" id="guessStatus"></span>
         </div>
         <div class="actions">
           <button class="secondary" id="prevHint">← Previous hint</button>
-          <button id="nextHint">Show next hint →</button>
+          <button class="primary" id="nextHint">Show next hint →</button>
         </div>
         <hr>
         <h3>MODERATOR ACTIONS</h3>
         <div class="actions">
-          <button id="solved">✓ Solved</button>
-          <button class="secondary" id="wrongGuess">✕ Wrong guess</button>
-          <button class="secondary" id="skipRound">Skip round</button>
+          <button class="success" id="solved">✓ Solved</button>
+          <button class="warning" id="skipRound">Skip round</button>
           <button class="secondary" id="nextRound">Next round →</button>
         </div>
-        <div id="solvePanel" class="hidden">
-          <hr><h3>Who solved it?</h3><div class="player-pick" id="solverChoices"></div>
-          <button class="secondary" id="cancelSolve" style="margin-top:9px;width:100%">Cancel</button>
-        </div>
+
       </div>
       <div class="row"><button class="secondary" id="prevRound">← Previous round</button><button class="secondary" id="scoreButton">Scoreboard</button></div>
     </main>
   </div>
 </section>
+<dialog id="solveDialog" aria-labelledby="solveDialogTitle">
+  <h2 id="solveDialogTitle">Who solved it?</h2>
+  <p class="small muted" id="solveDialogPoints">Choose the player who gave the correct answer.</p>
+  <div class="dialog-players" id="solverChoices"></div>
+  <div class="dialog-actions"><button class="secondary" id="cancelSolve" type="button">Cancel</button></div>
+</dialog>
 <section id="results" class="hidden">
   <div class="panel stack"><h2>🏆 Final scoreboard</h2><div class="muted small" id="finishMessage"></div><div id="scoreboard"></div>
-  <div class="row"><button class="secondary" id="backToGame">Back to game</button><button id="newGame">New game</button></div></div>
+  <div class="row"><button class="secondary" id="backToGame">Back to game</button><button class="primary" id="newGame">New game</button></div></div>
 </section>
 </div>
 <script>
@@ -162,7 +187,7 @@ $("startGame").onclick=()=>{
  if(new Set(players.map(x=>x.toLowerCase())).size!==players.length){alert("Player names must be unique.");return}
  scores=Object.fromEntries(players.map(p=>[p,0]));
  roundStates=game.map(r=>({revealed:0,guesses:0,done:false,solvedBy:null,earned:0,missedAfterHint:0}));
- current=0;$("headerStatus").textContent=loadedName;show("play");render();
+ current=0;$("headerStatus").textContent=`${game.length} rounds loaded`;show("play");render();
 };
 function state(){return roundStates[current]}function round(){return game[current]}
 function render(){
@@ -178,21 +203,46 @@ function render(){
  $("answerText").textContent=r.answer;
  $("answerBox").classList.toggle("hidden",$("hideAnswer").checked);
  $("prevHint").disabled=!visible||idx<=1;
- $("nextHint").disabled=s.done||visible>=r.hints.length||s.guesses>=r.guessesAllowed||s.guesses<visible;
+ $("nextHint").disabled=s.done||visible>=r.hints.length||s.guesses>=r.guessesAllowed;
  $("solved").disabled=s.done||visible===0||s.guesses>=visible||s.guesses>=r.guessesAllowed;
- $("wrongGuess").disabled=s.done||visible===0||s.guesses>=r.guessesAllowed||s.guesses>=visible;
  $("skipRound").disabled=s.done;
  $("prevRound").disabled=current===0;$("nextRound").disabled=current===game.length-1;
- $("guessStatus").textContent=s.done?(s.solvedBy?`Awarded ${s.earned} points to ${s.solvedBy}.`:"Round skipped."):`${s.guesses} guess(es) used. ${visible>s.guesses?"Make your guess before revealing another hint.":"One guess is available for the current hint."}`;
+ $("guessStatus").textContent=s.done?(s.solvedBy?`Awarded ${s.earned} points to ${s.solvedBy}.`:"Round skipped."):`${s.guesses} guess(es) used. ${visible>s.guesses?"A guess is available for this hint. Tap Show next hint to record an incorrect guess and continue.":visible===0?"Reveal the first hint to begin.":"No guess remains for the current hint."}`;
  $("roundList").innerHTML="";
  roundStates.forEach((rs,i)=>{const b=document.createElement("button");b.textContent=i+1;b.className=(i===current?"active ":"")+(rs.done?"done":"");b.onclick=()=>{current=i;render();$("roundSidebar").classList.remove("open")};$("roundList").append(b)});
- $("solvePanel").classList.add("hidden");
 }
-$("nextHint").onclick=()=>{const s=state();if(!s.done&&s.revealed<round().hints.length&&s.guesses>=s.revealed&&s.guesses<round().guessesAllowed){s.revealed++;s.viewHint=null;render()}};
+$("nextHint").onclick=()=>{
+ const s=state(),r=round();
+ if(s.done||s.revealed>=r.hints.length||s.guesses>=r.guessesAllowed)return;
+ // Moving forward records the current hint's one allowed guess as incorrect.
+ if(s.revealed>s.guesses)s.guesses++;
+ s.revealed++;
+ s.viewHint=null;
+ render();
+};
 $("prevHint").onclick=()=>{const s=state(),idx=s.viewHint||s.revealed;if(idx>1){s.viewHint=idx-1;render()}};
-$("solved").onclick=()=>{if(state().done||!state().revealed)return;$("solverChoices").innerHTML="";players.forEach(p=>{const b=document.createElement("button");b.textContent=p;b.onclick=()=>{const s=state();s.done=true;s.solvedBy=p;s.earned=round().hints[s.revealed-1].points;scores[p]+=s.earned;$("solvePanel").classList.add("hidden");render();if(roundStates.every(x=>x.done))finish()};$("solverChoices").append(b)});$("solvePanel").classList.remove("hidden")};
-$("cancelSolve").onclick=()=>$("solvePanel").classList.add("hidden");
-$("wrongGuess").onclick=()=>{const s=state();if(s.done||!s.revealed)return;s.guesses++;s.viewHint=null;if(s.guesses>=round().guessesAllowed||s.revealed>=round().hints.length){s.done=true}render();if(roundStates.every(x=>x.done))finish()};
+$("solved").onclick=()=>{
+ const s=state();
+ if(s.done||!s.revealed||s.guesses>=s.revealed||s.guesses>=round().guessesAllowed)return;
+ $("solverChoices").innerHTML="";
+ $("solveDialogPoints").textContent=`Correct answer after hint ${s.revealed} · ${round().hints[s.revealed-1].points} points`;
+ players.forEach(p=>{
+  const b=document.createElement("button");b.type="button";b.textContent=p;
+  b.onclick=()=>{
+   const currentState=state();
+   if(currentState.done)return;
+   currentState.done=true;currentState.solvedBy=p;
+   currentState.earned=round().hints[currentState.revealed-1].points;
+   scores[p]+=currentState.earned;
+   $("solveDialog").close();
+   render();
+   if(roundStates.every(x=>x.done))finish();
+  };
+  $("solverChoices").append(b);
+ });
+ $("solveDialog").showModal();
+};
+$("cancelSolve").onclick=()=>$("solveDialog").close();
 $("skipRound").onclick=()=>{if(!state().done&&confirm("Skip this round? No points will be awarded.")){state().done=true;render();if(roundStates.every(x=>x.done))finish()}};
 $("prevRound").onclick=()=>{if(current>0){current--;render()}};
 $("nextRound").onclick=()=>{if(current<game.length-1){current++;render()}};
