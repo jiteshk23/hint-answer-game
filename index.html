@@ -47,7 +47,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;min
 h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px;color:var(--muted)}
 .muted{color:var(--muted)}.small{font-size:13px}.panel{display:block;width:100%;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;min-width:0}.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;max-width:100%;min-width:0;justify-items:stretch;align-content:start}.stack>*{min-width:0;max-width:100%}.panel.stack{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere}.panel.stack>h2,.panel.stack>p,.panel.stack>button,.panel.stack>div{min-width:0;max-width:100%}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:100%;max-width:100%;min-width:0}.row>*{flex:1 1 0;min-width:0}.row .fit{flex:0 0 auto}.hidden{display:none!important}
 #players{display:flex;flex-direction:column;gap:12px;min-width:0;width:100%}.player-row{display:flex;gap:8px;align-items:center;min-width:0;max-width:100%;margin:0}.player-row input{flex:1;min-width:0;width:0}.player-row button{flex:0 0 auto;padding:9px 12px}
-#gameLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:100%;min-width:0}.round-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.round-top .sidebar-toggle{order:0}.round-top strong{order:1;font-size:18px;flex:0 0 auto}.round-top #gameProgress{order:2;margin-left:auto;white-space:nowrap}.round-top #roundState{order:3;flex-basis:100%;text-align:right;margin-top:-4px}.sidebar-toggle{flex:0 0 auto;padding:7px 10px;min-height:34px;line-height:1}.round-metrics{display:flex;align-items:center;gap:7px;flex-wrap:wrap;color:var(--muted);font-size:13px;margin-top:-5px}.round-metrics strong{color:var(--text);font-size:15px}.metric-separator{opacity:.6}.hint{font-size:18px;line-height:1.4;height:150px;min-height:150px;max-height:150px;overflow-y:auto;overflow-x:hidden;display:block;padding:12px 10px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}#hintPoints{display:block;height:40px;min-height:40px;max-height:40px;line-height:1.4;overflow:hidden}\n.hint.answer-revealed{background:#3b315e;border:2px solid #a78bfa;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:clamp(28px,7vw,38px);line-height:1.2;padding:20px}
+#gameLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:100%;min-width:0}.round-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.round-top .sidebar-toggle{order:0}.round-top strong{order:1;font-size:18px;flex:0 0 auto}.round-top #gameProgress,.round-top #roundState{display:none!important}.sidebar-toggle{flex:0 0 auto;padding:7px 10px;min-height:34px;line-height:1}.round-metrics{display:grid;grid-template-columns:.85fr 1fr 1.25fr;gap:7px;width:100%;margin-top:-5px}.metric-chip{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:8px 9px;border-radius:10px;border:1px solid #34445f;background:#0d1527;white-space:nowrap;overflow:hidden}.metric-label{font-size:9px;line-height:1.1;letter-spacing:.055em;font-weight:800;color:var(--muted)}.metric-chip strong{font-size:14px;line-height:1.2;color:var(--text);white-space:nowrap}.revealed-chip{border-left:3px solid #60a5fa}.viewing-chip{border-left:3px solid #a78bfa}.scoring-chip{border-left:3px solid #55d6a2}.scoring-chip strong{font-size:12px}@media(max-width:380px){.round-metrics{gap:5px}.metric-chip{padding:7px 6px}.metric-label{font-size:8px}.metric-chip strong{font-size:12px}.scoring-chip strong{font-size:10px}}.metric-separator{opacity:.6}.hint{font-size:18px;line-height:1.4;height:150px;min-height:150px;max-height:150px;overflow-y:auto;overflow-x:hidden;display:block;padding:16px 14px;border-radius:12px;background:#0d1527;border:1px solid #2b3955;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}#hintPoints{display:block;height:40px;min-height:40px;max-height:40px;line-height:1.4;overflow:hidden}
+.hint.answer-revealed{background:#30264f;border:2px solid #a78bfa;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:clamp(28px,7vw,38px);line-height:1.2;padding:20px}
 .answer{padding:10px 12px;background:#0d1527;border:1px dashed #536482;border-radius:11px}.answer b{color:var(--good)}
 .row:has(>.stat){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
 .stat{background:#0d1527;border-radius:10px;padding:12px 7px;text-align:center;min-width:0;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
@@ -62,13 +63,15 @@ h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;m
 button.score-action{background:#6746a5;color:#fff}
 @media(max-width:380px){.hint-toolbar{gap:6px}.hint-toolbar button{font-size:12px;padding:9px 3px}}
 .guess-status{min-height:22px;color:var(--muted);font-size:13px}.player-pick{display:grid;grid-template-columns:1fr 1fr;gap:8px}.player-pick button{background:var(--panel2);color:var(--text);border:1px solid var(--line)}
-.sidebar{display:none!important}
-.sidebar.open{display:block!important;grid-column:1/-1;position:relative;z-index:5}
+.sidebar{display:block!important;position:fixed!important;z-index:1002;top:0;bottom:0;left:0;width:min(84vw,320px);max-width:320px;margin:0!important;border-radius:0 18px 18px 0;padding:22px 16px;overflow-y:auto;transform:translateX(-105%);transition:transform .22s ease;box-shadow:0 12px 40px rgba(0,0,0,.45)}
+.sidebar.open{transform:translateX(0)}
+.drawer-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.58);z-index:1001}
+#gameLayout.drawer-open .drawer-backdrop{display:block}
 .sidebar.open .round-list{display:grid!important}
 #toggleRounds[aria-expanded="true"]{background:#30446d;border-color:var(--accent)}.round-list{display:grid!important;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;width:100%;min-height:44px}.round-list button{display:block;width:100%;padding:8px 4px;min-height:40px;font-size:14px}.round-list button.active{outline:2px solid var(--accent);background:#30446d;color:white}.round-list button.done{background:#20513f;color:white}
 .score-row{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px solid var(--line)}.score-row:last-child{border:0}
 hr{border:0;border-top:1px solid var(--line);margin:14px 0}
-@media(min-width:700px){#gameLayout{grid-template-columns:220px minmax(0,1fr)}.sidebar{display:block}.sidebar-toggle{display:none}.round-list{display:grid!important}}
+@media(min-width:700px){.round-list{display:grid!important}}
 
 .question-actions{display:grid;grid-template-columns:minmax(0,1fr);gap:9px}
 .question-actions button{width:100%;min-height:52px}
@@ -122,24 +125,31 @@ button, .nav-arrow { -webkit-tap-highlight-color: transparent; }
 </section>
 <section id="play" class="hidden">
   <div id="gameLayout">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
     <aside class="sidebar panel" id="roundSidebar">
       <h3>JUMP TO QUESTION</h3><div class="round-list" id="roundList"></div>
     </aside>
     <main>
       <div class="panel stack">
         <div class="round-top">
-          <strong id="roundTitle">Question 1</strong>
           <button class="secondary sidebar-toggle" id="toggleRounds" type="button" aria-expanded="false" aria-controls="roundSidebar" aria-label="Jump to question">☰</button>
-          <span class="small muted" id="gameProgress"></span>
-          <span class="small muted" id="roundState"></span>
+          <strong id="roundTitle">Question 1 of 1 (0 solved)</strong>
         </div>
-        <div class="round-metrics">
-          <span><strong id="hintCount">0 / 0</strong> hints revealed</span>
-          <span class="metric-separator">·</span>
-          <span><strong id="pointsNow">—</strong> points</span>
+        <div class="round-metrics" aria-label="Hint and scoring status">
+          <div class="metric-chip revealed-chip">
+            <span class="metric-label">REVEALED</span>
+            <strong id="hintCount">0 / 0</strong>
+          </div>
+          <div class="metric-chip viewing-chip">
+            <span class="metric-label">CURRENTLY VIEWING</span>
+            <strong id="hintPosition">1 / 1</strong>
+          </div>
+          <div class="metric-chip scoring-chip">
+            <span class="metric-label">SCORE BASIS</span>
+            <strong><span id="pointsNow">—</span> pts · hint <span id="scoringHint">—</span></strong>
+          </div>
         </div>
         <div>
-          <h3 id="hintLabel">Hint 1 of 1</h3>
           <div class="hint" id="hintText">Press “Next” to begin.</div>
           <div class="small muted" id="hintPoints"></div>
         </div>
@@ -226,12 +236,12 @@ $("startGame").onclick=()=>{
 function state(){return roundStates[current]}function round(){return game[current]}
 function render(){
  const s=state(),r=round(),visible=s.revealed,idx=s.viewHint||visible;
- $("roundTitle").textContent=`Question ${current+1} of ${game.length}`;
- $("gameProgress").textContent=`${game.filter((_,i)=>roundStates[i].done).length} of ${game.length} questions completed`;
- $("roundState").textContent=s.done?(s.solvedBy?`Solved by ${s.solvedBy}`:"Skipped"):"In progress";
+ const solvedCount=roundStates.filter(rs=>rs.done).length;
+ $("roundTitle").textContent=`Question ${current+1} of ${game.length} (${solvedCount} solved)`;
  $("hintCount").textContent=`${visible} / ${r.hints.length}`;
- $("hintLabel").textContent=`Hint ${idx} of ${r.hints.length}`;
+ $("hintPosition").textContent=`${idx} / ${r.hints.length}`;
  $("pointsNow").textContent=visible?r.hints[visible-1].points:"—";
+ $("scoringHint").textContent=visible?String(visible):"—";
  const hintEl=$("hintText");
  hintEl.textContent=answerVisible?r.answer:(visible?r.hints[idx-1].hint:"No hint available.");
  hintEl.classList.toggle("answer-revealed",answerVisible);
@@ -309,6 +319,7 @@ $("nextRound").onclick=()=>{if(current<game.length-1){current++;answerVisible=fa
 function setQuestionJumpOpen(open){
  const sidebar=$("roundSidebar");
  const button=$("toggleRounds");
+ $("gameLayout").classList.toggle("drawer-open",open);
  sidebar.classList.toggle("open",open);
  sidebar.style.display=open?"block":"none";
  button.setAttribute("aria-expanded",String(open));
@@ -343,6 +354,7 @@ $("toggleRounds").addEventListener("click",e=>{
  const sidebar=$("roundSidebar");
  setQuestionJumpOpen(!sidebar.classList.contains("open"));
 });
+$("drawerBackdrop").addEventListener("click",()=>setQuestionJumpOpen(false));
 const answerButton=$("toggleAnswer");
 const revealAnswer=()=>{if(!answerVisible){answerVisible=true;render()}};
 const concealAnswer=()=>{if(answerVisible){answerVisible=false;render()}};
