@@ -20,7 +20,7 @@ img,svg,video,canvas{max-width:100%;height:auto}
 button,input{font:inherit}button{border:0;border-radius:12px;padding:12px 15px;background:#4263a8;color:white;font-weight:700;cursor:pointer;min-height:44px}
 button.primary{background:#4263a8;color:#fff}
 button.success{background:#16734f;color:#fff}
-button.answer-action{background:#805316;color:#fff}
+button.answer-action{background:#805316;color:#fff;touch-action:none;user-select:none;-webkit-user-select:none}
 button.score-action{background:#6746a5;color:#fff}
 button.end-action{background:#963d48;color:#fff}
 button.warning{background:#805316;color:#fff}
@@ -46,8 +46,8 @@ header{display:flex;align-items:center;justify-content:space-between;gap:8px;min
 #headerStatus{min-width:0;max-width:48%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:right}
 h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px;color:var(--muted)}
 .muted{color:var(--muted)}.small{font-size:13px}.panel{display:block;width:100%;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;min-width:0}.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;max-width:100%;min-width:0;justify-items:stretch;align-content:start}.stack>*{min-width:0;max-width:100%}.panel.stack{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere}.panel.stack>h2,.panel.stack>p,.panel.stack>button,.panel.stack>div{min-width:0;max-width:100%}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:100%;max-width:100%;min-width:0}.row>*{flex:1 1 0;min-width:0}.row .fit{flex:0 0 auto}.hidden{display:none!important}
-.player-row{display:flex;gap:8px;align-items:center;min-width:0;max-width:100%;margin-bottom:10px}.player-row:last-child{margin-bottom:0}.player-row input{flex:1;min-width:0;width:0}.player-row button{flex:0 0 auto;padding:9px 12px}
-#gameLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:100%;min-width:0}.round-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.round-top strong{font-size:18px}.hint{font-size:20px;line-height:1.5;min-height:92px;display:flex;align-items:center}
+#players{display:flex;flex-direction:column;gap:12px;min-width:0;width:100%}.player-row{display:flex;gap:8px;align-items:center;min-width:0;max-width:100%;margin:0}.player-row input{flex:1;min-width:0;width:0}.player-row button{flex:0 0 auto;padding:9px 12px}
+#gameLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:100%;min-width:0}.round-top{display:flex;justify-content:space-between;align-items:center;gap:10px}.round-top strong{font-size:18px}.hint{font-size:20px;line-height:1.5;height:220px;min-height:220px;max-height:220px;overflow-y:auto;overflow-x:hidden;display:block;padding:12px 10px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere}.hint.answer-revealed{background:#3b315e;border:2px solid #a78bfa;color:#fff;display:flex;align-items:center;font-weight:700}
 .answer{padding:10px 12px;background:#0d1527;border:1px dashed #536482;border-radius:11px}.answer b{color:var(--good)}
 .row:has(>.stat){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
 .stat{background:#0d1527;border-radius:10px;padding:12px 7px;text-align:center;min-width:0;min-height:104px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px}
@@ -94,8 +94,8 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
   <div class="panel stack" id="resumePanel" style="display:none">
     <h2>Resume previous game</h2>
     <p class="muted small">A saved game session was found on this device.</p>
-    <button class="secondary" id="resumeGame" class="success">Resume saved game</button>
-    <button class="secondary" id="discardSaved" class="danger">Discard saved game</button>
+    <button class="success" id="resumeGame">Resume saved game</button>
+    <button class="danger" id="discardSaved">Discard saved game</button>
   </div>
 
   <div class="panel stack">
@@ -139,8 +139,7 @@ hr{border:0;border-top:1px solid var(--line);margin:14px 0}
           <button class="primary" id="nextHint"><span>Next hint</span><span class="nav-arrow" aria-hidden="true">→</span></button>
         </div>
         <div class="question-actions">
-          <div class="answer hidden" id="answerBox"><b>Moderator answer:</b> <span id="answerText"></span></div>
-          <button class="answer-action" id="toggleAnswer">Show answer</button>
+          <button class="answer-action" id="toggleAnswer" type="button">Press and hold to show answer</button>
           <button class="success" id="solved">Give score</button>
           <button class="score-action" id="scoreButton">Show scoreboard</button>
         </div>
@@ -224,12 +223,14 @@ function render(){
  $("hintCount").textContent=`${visible} / ${r.hints.length}`;
  $("guessesLeft").textContent=Math.max(0,r.guessesAllowed-s.guesses);
  $("pointsNow").textContent=visible?r.hints[visible-1].points:"—";
- $("hintText").textContent=visible?r.hints[idx-1].hint:"No hint available.";
- $("hintPoints").textContent=visible?(idx<visible?`Reviewing hint ${idx}; scoring remains locked at hint ${visible} (${r.hints[visible-1].points} points).`:`Scoring value after hint ${visible}: ${r.hints[visible-1].points} point(s)`):"";
- $("answerText").textContent=r.answer;
- $("answerBox").classList.toggle("hidden",!answerVisible);$("toggleAnswer").textContent=answerVisible?"Hide answer":"Show answer";
+ const hintEl=$("hintText");
+ hintEl.textContent=answerVisible?r.answer:(visible?r.hints[idx-1].hint:"No hint available.");
+ hintEl.classList.toggle("answer-revealed",answerVisible);
+ $("hintPoints").textContent=s.done
+   ? `Scored ${s.earned} point(s)${s.solvedBy?` for ${s.solvedBy}`:""}. Hint browsing does not change the score.`
+   : (visible?(idx<visible?`Reviewing hint ${idx}; scoring remains locked at hint ${visible} (${r.hints[visible-1].points} points).`:`Scoring value after hint ${visible}: ${r.hints[visible-1].points} point(s)`):"");
  $("prevHint").disabled=!visible||idx<=1;
- $("nextHint").disabled=s.done||visible>=r.hints.length||s.guesses>=r.guessesAllowed;
+ $("nextHint").disabled=(s.done ? idx>=r.hints.length : visible>=r.hints.length||s.guesses>=r.guessesAllowed);
  $("solved").disabled=s.done||visible===0||s.guesses>=visible||s.guesses>=r.guessesAllowed;
  $("solved").textContent=s.done?(s.solvedBy?"Scored":"Question completed"):"Give score";
  $("prevRound").disabled=current===0;$("nextRound").disabled=current===game.length-1;
@@ -238,15 +239,20 @@ function render(){
  roundStates.forEach((rs,i)=>{const b=document.createElement("button");b.textContent=i+1;b.className=(i===current?"active ":"")+(rs.done?"done":"");b.onclick=()=>{current=i;answerVisible=false;render();$("roundSidebar").classList.remove("open")};$("roundList").append(b)});
 }
 $("nextHint").onclick=()=>{
- const s=state(),r=round();
- if(s.done||s.revealed>=r.hints.length||s.guesses>=r.guessesAllowed)return;
+ const s=state(),r=round(),idx=s.viewHint||s.revealed;
+ if(s.done){
+   if(idx<r.hints.length){s.viewHint=idx+1;answerVisible=false;render();}
+   return;
+ }
+ if(s.revealed>=r.hints.length||s.guesses>=r.guessesAllowed)return;
  // Moving forward records the current hint's one allowed guess as incorrect.
  if(s.revealed>s.guesses)s.guesses++;
  s.revealed++;
  s.viewHint=null;
+ answerVisible=false;
  render();
 };
-$("prevHint").onclick=()=>{const s=state(),idx=s.viewHint||s.revealed;if(idx>1){s.viewHint=idx-1;render()}};
+$("prevHint").onclick=()=>{const s=state(),idx=s.viewHint||s.revealed;if(idx>1){s.viewHint=idx-1;answerVisible=false;render()}};
 $("solved").onclick=()=>{
  const s=state();
  if(s.done||!s.revealed||s.guesses>=s.revealed||s.guesses>=round().guessesAllowed)return;
@@ -280,7 +286,14 @@ $("cancelSolve").onclick=()=>$("solveDialog").close();
 $("prevRound").onclick=()=>{if(current>0){current--;answerVisible=false;render()}};
 $("nextRound").onclick=()=>{if(current<game.length-1){current++;answerVisible=false;render()}};
 $("toggleRounds").onclick=()=>$("roundSidebar").classList.toggle("open");
-$("toggleAnswer").onclick=()=>{answerVisible=!answerVisible;render()};
+const answerButton=$("toggleAnswer");
+const revealAnswer=()=>{if(!answerVisible){answerVisible=true;render()}};
+const concealAnswer=()=>{if(answerVisible){answerVisible=false;render()}};
+answerButton.onpointerdown=e=>{e.preventDefault();revealAnswer()};
+answerButton.onpointerup=concealAnswer;
+answerButton.onpointercancel=concealAnswer;
+answerButton.onpointerleave=concealAnswer;
+answerButton.oncontextmenu=e=>e.preventDefault();
 $("endGame").onclick=()=>{if(confirm("End the game and show the scoreboard?"))finish()};
 $("scoreButton").onclick=()=>finish(false);
 function finish(allDone=true){$("finishMessage").textContent=allDone?"All questions are complete.":"Scoreboard (game can be resumed).";$("newGame").classList.toggle("hidden",!allDone);const sorted=players.map(p=>({p,score:scores[p]})).sort((a,b)=>b.score-a.score);$("scoreboard").innerHTML="";sorted.forEach((x,i)=>{const d=document.createElement("div");d.className="score-row";d.innerHTML=`<span>${i+1}. ${escapeHtml(x.p)}</span><strong>${x.score} pts</strong>`;$("scoreboard").append(d)});show("results")}
