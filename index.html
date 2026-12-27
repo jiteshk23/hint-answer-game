@@ -669,15 +669,32 @@ body:has(#play:not(.hidden)) .game-hint-region {
 }
 
 
-/* v64: calculate status-row alignment from the header's actual geometry.
-   Header title starts after drawer width + header gap.
-   Hint region already contributes its own left padding.
-   The right edge aligns with the header's right edge (zero right margin). */
+/* v67: shared flexbox geometry for question header and hint status.
+   Both rows occupy the same panel content width and use the same inline inset.
+   This aligns "hints revealed" with the question title and points with the
+   hamburger button's right edge without independent margin arithmetic. */
 @supports (height:100dvh) {
+  body:has(#play:not(.hidden)) {
+    --question-row-inset:clamp(24px,3.6vw,32px);
+  }
+  body:has(#play:not(.hidden)) .game-header-region .round-top {
+    padding-left:var(--question-row-inset) !important;
+    padding-right:var(--question-row-inset) !important;
+    box-sizing:border-box !important;
+  }
+  body:has(#play:not(.hidden)) .game-hint-region {
+    padding-left:0 !important;
+    padding-right:0 !important;
+  }
   body:has(#play:not(.hidden)) .game-hint-region .round-metrics {
-    margin-left:calc(clamp(38px,5dvh,44px) + 10px - clamp(24px,3.6vw,32px)) !important;
-    margin-right:0 !important;
-    width:auto !important;
+    display:flex !important;
+    flex-direction:row !important;
+    justify-content:space-between !important;
+    align-items:center !important;
+    width:100% !important;
+    margin:0 !important;
+    padding-left:var(--question-row-inset) !important;
+    padding-right:var(--question-row-inset) !important;
     box-sizing:border-box !important;
   }
 }
