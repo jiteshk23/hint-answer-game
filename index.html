@@ -900,8 +900,24 @@ function normalize(data){
 }
 $("jsonFile").addEventListener("change",async e=>{
  const file=e.target.files[0];if(!file)return;
- try{const parsed=JSON.parse(await file.text());game=normalize(parsed);loadedName=file.name;$("fileStatus").textContent=`✓ ${file.name} — ${game.length} questions loaded.`;$("startGame").disabled=false}
- catch(err){game=[];$("startGame").disabled=true;$("fileStatus").textContent="Error: "+err.message}
+ try{
+  let parsed=JSON.parse(await file.text());
+  if(parsed?.format==="hint-game-encrypted-question-bank"){
+   const decodeBase64=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
+   const key=await crypto.subtle.importKey("raw",decodeBase64(parsed.key),{name:"AES-GCM"},false,["decrypt"]);
+   const plaintext=await crypto.subtle.decrypt(
+    {name:"AES-GCM",iv:decodeBase64(parsed.nonce),additionalData:decodeBase64(parsed.aad)},
+    key,
+    decodeBase64(parsed.ciphertext)
+   );
+   parsed=JSON.parse(new TextDecoder().decode(plaintext));
+  }
+  game=normalize(parsed);loadedName=file.name;$("fileStatus").textContent=`✓ ${file.name} — ${game.length} questions loaded.`;$("startGame").disabled=false
+ }
+ catch(err){
+  game=[];$("startGame").disabled=true;
+  $("fileStatus").textContent="Error: "+(err.name==="OperationError"||err.name==="DataError"?"Could not decrypt question bank. Check the file and encryption data.":err.message);
+ }
 });
 function show(id){$("setup").classList.toggle("hidden",id!=="setup");$("play").classList.toggle("hidden",id!=="play");$("results").classList.toggle("hidden",id!=="results")}
 $("startGame").onclick=()=>{
