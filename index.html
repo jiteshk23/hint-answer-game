@@ -1305,7 +1305,13 @@ answerButton.addEventListener("keyup",e=>{
 });
 answerButton.addEventListener("blur",()=>{if(swipeAnswerShown){setSwipeAnswer(false);resetAnswerSwipe()}});
 answerButton.oncontextmenu=e=>e.preventDefault();
-$("endGame").onclick=()=>{show("setup");$("headerStatus").textContent="Offline game"};
+$("endGame").onclick=()=>{
+  persistSession();
+  $("resumePanel").style.display="grid";
+  $("newGameFlow").style.display="none";
+  show("setup");
+  $("headerStatus").textContent="Offline game";
+};
 $("scoreButton").onclick=()=>finish(false);
 function finish(allDone=true){$("finishMessage").textContent=allDone?"All questions are complete.":"Scoreboard (game can be resumed).";const sorted=players.map(p=>({p,score:scores[p]})).sort((a,b)=>b.score-a.score);$("scoreboard").innerHTML="";sorted.forEach((x,i)=>{const d=document.createElement("div");d.className="score-row";d.innerHTML=`<span>${i+1}. ${escapeHtml(x.p)}</span><strong>${x.score} pts</strong>`;$("scoreboard").append(d)});show("results")}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
