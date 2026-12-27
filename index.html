@@ -187,12 +187,11 @@ button, .nav-arrow { -webkit-tap-highlight-color: transparent; }
 }
 
 
-.answer-swipe{--swipe-progress:0%;position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:7px 54px;border-radius:14px;background:linear-gradient(90deg,#17734f 0%,#17734f var(--swipe-progress),#805316 var(--swipe-progress),#805316 100%);background-size:100% 100%;color:#fff;font-weight:700;text-align:center;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:background 90ms linear,filter 120ms ease}
+.answer-swipe{--swipe-progress:0%;position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;padding:7px 54px;border-radius:14px;background:linear-gradient(90deg,#ffffff 0%,#ffffff var(--swipe-progress),#805316 var(--swipe-progress),#805316 100%);background-size:100% 100%;color:#fff;font-weight:700;text-align:center;overflow:hidden;touch-action:pan-y;user-select:none;-webkit-user-select:none;cursor:grab;transition:background 140ms linear,filter 120ms ease}
 .answer-swipe-track{position:absolute;inset:4px;border:1px solid #ffffff35;border-radius:11px;pointer-events:none}
 .answer-swipe-label{position:relative;z-index:1;font-size:clamp(12px,1.8vh,15px);line-height:1.15;pointer-events:none}
 .answer-swipe-thumb{position:absolute;z-index:2;left:5px;top:50%;transform:translateY(-50%);width:38px;height:38px;border-radius:10px;background:#ffffff30;border:1px solid #ffffff70;display:flex;align-items:center;justify-content:center;font-size:30px;line-height:1;pointer-events:none;box-shadow:0 2px 6px #0003}
 .answer-swipe.swiping{cursor:grabbing;filter:brightness(1.08)}
-.answer-swipe.complete{background:#16734f}
 .answer-swipe.revealing{
   background:#fff !important;
   color:#5b3a0c !important;
@@ -438,6 +437,11 @@ body:has(#play:not(.hidden)) .round-top .sidebar-toggle {
   }
 }
 
+
+/* v48: keep a deliberate visual gap between the header metrics and hint card */
+body:has(#play:not(.hidden)) .game-hint-region {
+  margin-top: clamp(8px, 1.2dvh, 12px);
+}
 </style>
 </head>
 <body>
