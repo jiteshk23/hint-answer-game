@@ -669,11 +669,14 @@ body:has(#play:not(.hidden)) .game-hint-region {
 }
 
 
-/* v60: align hint-status row with question title and drawer button */
+/* v64: calculate status-row alignment from the header's actual geometry.
+   Header title starts after drawer width + header gap.
+   Hint region already contributes its own left padding.
+   The right edge aligns with the header's right edge (zero right margin). */
 @supports (height:100dvh) {
   body:has(#play:not(.hidden)) .game-hint-region .round-metrics {
-    margin-left:clamp(24px,3.6vw,32px) !important;
-    margin-right:clamp(24px,3.6vw,32px) !important;
+    margin-left:calc(clamp(38px,5dvh,44px) + 10px - clamp(24px,3.6vw,32px)) !important;
+    margin-right:0 !important;
     width:auto !important;
     box-sizing:border-box !important;
   }
