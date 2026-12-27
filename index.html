@@ -48,6 +48,36 @@ h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;m
 .muted{color:var(--muted)}.small{font-size:13px}.panel{display:block;width:100%;max-width:100%;background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:16px;margin:12px 0;min-width:0}.stack{display:grid;grid-template-columns:minmax(0,1fr);gap:12px;width:100%;max-width:100%;min-width:0;justify-items:stretch;align-content:start}.stack>*{min-width:0;max-width:100%}.panel.stack{width:100%;min-width:0;max-width:100%;overflow-wrap:anywhere}.panel.stack>h2,.panel.stack>p,.panel.stack>button,.panel.stack>div{min-width:0;max-width:100%}.row{display:flex;gap:9px;align-items:center;flex-wrap:wrap;width:100%;max-width:100%;min-width:0}.row>*{flex:1 1 0;min-width:0}.row .fit{flex:0 0 auto}.hidden{display:none!important}
 #players{display:flex;flex-direction:column;gap:12px;min-width:0;width:100%}.player-row{display:flex;gap:8px;align-items:center;min-width:0;max-width:100%;margin:0}.player-row input{flex:1;min-width:0;width:0}.player-row button{flex:0 0 auto;padding:9px 12px}
 #gameLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:100%;min-width:0}.round-top{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;justify-content:start;gap:12px;width:100%;text-align:left}.round-top .sidebar-toggle{order:0;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;border-radius:13px;line-height:1}.round-top strong{order:1;font-size:18px;min-width:0;text-align:left}.round-top #gameProgress,.round-top #roundState{display:none!important}.sidebar-toggle{flex:0 0 auto;padding:7px 10px;min-height:34px;line-height:1}.round-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:0}.metric-chip{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:8px 9px;border-radius:10px;border:1px solid #34445f;background:#0d1527;white-space:nowrap;overflow:hidden}.metric-label{font-size:9px;line-height:1.1;letter-spacing:.055em;font-weight:800;color:var(--muted)}.metric-chip strong{font-size:14px;line-height:1.2;color:var(--text);white-space:nowrap}.revealed-chip{border-left:3px solid #60a5fa}.viewing-chip{border-left:3px solid #a78bfa}.scoring-chip{border-left:3px solid #55d6a2}.scoring-chip strong{font-size:12px}@media(max-width:380px){.round-metrics{gap:5px}.metric-chip{padding:7px 6px}.metric-label{font-size:8px}.metric-chip strong{font-size:12px}.scoring-chip strong{font-size:10px}}.metric-separator{opacity:.6}.hint{font-size:18px;line-height:1.4;height:150px;min-height:150px;max-height:150px;overflow-y:auto;overflow-x:hidden;display:block;padding:16px 14px;border-radius:12px;background:#0d1527;border:1px solid #2b3955;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}#hintPoints{display:block;box-sizing:border-box;margin-top:10px;height:40px;min-height:40px;max-height:40px;line-height:1.4;overflow:hidden}
+
+/* v50: screenshot-matched status and hint card */
+.game-status-card{background:transparent!important;border:1px solid #242424!important;border-radius:24px!important;padding:18px!important;gap:12px!important}
+.game-status-card .round-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;min-height:38px}
+.game-status-card .round-top strong{order:0;flex:1 1 auto;text-align:left;font-size:clamp(18px,4.6vw,24px);font-weight:500;white-space:nowrap}
+.game-status-card .round-top .solved-count{order:2;color:#a5a5a5;font-size:clamp(15px,4vw,21px);white-space:nowrap}
+.game-status-card .round-top .sidebar-toggle{order:3;width:38px;height:38px;min-width:38px;min-height:38px;flex-basis:38px}
+.game-status-card .round-metrics{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}
+.game-status-card .metric-chip{display:block;padding:0;border:0!important;background:transparent!important;border-radius:0;overflow:visible;white-space:normal}
+.game-status-card .metric-chip strong{font-size:clamp(20px,5.1vw,27px);line-height:1.2;font-weight:700}
+.game-status-card .revealed-chip strong{color:var(--text)}
+.game-status-card .scoring-chip strong{color:#16b957;font-size:clamp(20px,5.1vw,27px)}
+.game-status-card .game-hint-region{width:100%;min-width:0}
+.game-status-card .hint{height:150px;min-height:150px;max-height:150px;padding:18px 18px;background:#242424;border:0;border-radius:18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px}
+.hint-position{display:block;flex:0 0 auto;color:#a9a9a9;font-size:clamp(15px,4vw,20px);font-weight:700;line-height:1.2;letter-spacing:.02em}
+.hint-copy{display:block;min-height:0;overflow-y:auto;overflow-x:hidden;width:100%;font-size:clamp(20px,5vw,27px);line-height:1.35;color:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
+.game-status-card .hint.answer-revealed{background:#30264f;border:2px solid #a78bfa;align-items:center;justify-content:center;text-align:center}
+.game-status-card .hint.answer-revealed .hint-position{display:none}
+.game-status-card .hint.answer-revealed .hint-copy{font-size:clamp(28px,7vw,38px);font-weight:400;text-align:center}
+@media(max-width:600px){
+ .game-status-card{padding:14px!important;border-radius:20px!important;gap:10px!important}
+ .game-status-card .round-top strong{font-size:clamp(17px,4.5vw,22px)}
+ .game-status-card .round-top .solved-count{font-size:clamp(14px,3.8vw,19px)}
+ .game-status-card .round-metrics{gap:8px}
+ .game-status-card .metric-chip strong,.game-status-card .scoring-chip strong{font-size:clamp(18px,5vw,24px)}
+ .game-status-card .hint{height:150px;min-height:150px;max-height:150px;padding:16px;border-radius:16px;gap:10px}
+ .hint-position{font-size:clamp(14px,3.8vw,18px)}
+ .hint-copy{font-size:clamp(19px,5vw,24px)}
+}
+
 .hint.answer-revealed{background:#30264f;border:2px solid #a78bfa;color:#fff;display:flex;align-items:center;justify-content:center;text-align:center;font-weight:400;font-size:clamp(28px,7vw,38px);line-height:1.2;padding:20px}
 .answer{padding:10px 12px;background:#0d1527;border:1px dashed #536482;border-radius:11px}.answer b{color:var(--good)}
 .row:has(>.stat){display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;align-items:stretch}
@@ -480,25 +510,20 @@ body:has(#play:not(.hidden)) .game-hint-region {
     </aside>
     <main>
       <div class="panel stack">
-        <div class="game-header-region">
+        <div class="game-header-region game-status-card">
           <div class="round-top">
             <button class="secondary sidebar-toggle" id="toggleRounds" type="button" aria-expanded="false" aria-controls="roundSidebar" aria-label="Jump to question">☰</button>
-            <strong id="roundTitle">Question 1 of 1 (0 solved)</strong>
+            <strong id="roundTitle">Question 1 of 1</strong>
+            <span class="solved-count" id="solvedCount">0 solved</span>
           </div>
           <div class="round-metrics" aria-label="Hint and scoring status">
-            <div class="metric-chip viewing-chip">
-              <span class="metric-label">CURRENTLY VIEWING</span>
-              <strong id="hintPosition">1 / 1</strong>
-            </div>
-            <div class="metric-chip scoring-chip">
-              <span class="metric-label">SCORE BASIS</span>
-              <strong><span id="pointsNow">—</span> pts · hint <span id="scoringHint">—</span></strong>
-            </div>
+            <div class="metric-chip revealed-chip"><strong><span id="revealedCount">1</span> hints revealed</strong></div>
+            <div class="metric-chip scoring-chip"><strong><span id="pointsNow">—</span> <span id="pointWord">points</span></strong></div>
           </div>
-        </div>
-        <div class="game-hint-region">
-          <div class="hint" id="hintText">Press “Next” to begin.</div>
-          <div class="small muted" id="hintPoints"></div>
+          <div class="game-hint-region">
+            <div class="hint" id="hintText"><span class="hint-position" id="hintPosition">HINT 1 / 1</span><span class="hint-copy" id="hintCopy">Press “Next” to begin.</span></div>
+            <div class="small muted hidden" id="hintPoints"></div>
+          </div>
         </div>
         <div class="game-controls-region">
           <div class="hint-toolbar">
@@ -589,16 +614,17 @@ function state(){return roundStates[current]}function round(){return game[curren
 function render(){
  const s=state(),r=round(),visible=s.revealed,idx=s.viewHint||visible;
  const solvedCount=roundStates.filter(rs=>rs.done).length;
- $("roundTitle").textContent=`Question ${current+1} of ${game.length} (${solvedCount} solved)`;
- $("hintPosition").textContent=`${idx} / ${r.hints.length}`;
- $("pointsNow").textContent=visible?r.hints[visible-1].points:"—";
- $("scoringHint").textContent=visible?String(visible):"—";
+ $("roundTitle").textContent=`Question ${current+1} of ${game.length}`;
+ $("solvedCount").textContent=`${solvedCount} solved`;
+ $("revealedCount").textContent=String(visible);
+ const earnedPoints=visible?r.hints[visible-1].points:0;
+ $("pointsNow").textContent=visible?String(earnedPoints):"—";
+ $("pointWord").textContent=earnedPoints===1?"point":"points";
  const hintEl=$("hintText");
- hintEl.textContent=answerVisible?r.answer:(visible?r.hints[idx-1].hint:"No hint available.");
+ $("hintPosition").textContent=`HINT ${idx} / ${r.hints.length}`;
+ $("hintCopy").textContent=answerVisible?r.answer:(visible?r.hints[idx-1].hint:"No hint available.");
  hintEl.classList.toggle("answer-revealed",answerVisible);
- $("hintPoints").textContent=s.done
-   ? `Scored ${s.earned} point(s)${s.solvedBy?` for ${s.solvedBy}`:""}. Hint browsing does not change the score.`
-   : (visible?(idx<visible?`Reviewing hint ${idx}; scoring remains locked at hint ${visible} (${r.hints[visible-1].points} points).`:`Scoring value after hint ${visible}: ${r.hints[visible-1].points} point(s)`):"");
+ $("hintPoints").textContent="";
  $("prevHint").disabled=!visible||idx<=1;
  $("nextHint").disabled=idx>=r.hints.length;
  $("solved").disabled=s.done||visible===0;
@@ -730,7 +756,7 @@ const setSwipeAnswer=shown=>{
  answerButton.classList.toggle("revealing",shown);
  const r=round(),s=state(),idx=s.viewHint||s.revealed,visible=s.revealed;
  const hintEl=$("hintText");
- hintEl.textContent=shown?r.answer:(visible?r.hints[idx-1].hint:"No hint available.");
+ $("hintCopy").textContent=shown?r.answer:(visible?r.hints[idx-1].hint:"No hint available.");
  hintEl.classList.toggle("answer-revealed",shown);
  answerButton.querySelector(".answer-swipe-label").textContent=shown?"Release to hide answer":"Swipe right to show answer";
 };
@@ -750,7 +776,7 @@ answerButton.addEventListener("pointermove",e=>{
  answerThumb.style.left=(5+answerSwipeOffset)+"px";
  const progress=Math.min(100,(answerSwipeOffset/max)*100);
  answerButton.style.setProperty("--swipe-progress",progress+"%");
- const reached=answerSwipeOffset>=max*.82;
+ const reached=answerSwipeOffset>=max;
  setSwipeAnswer(reached);
 });
 const finishAnswerSwipe=e=>{
