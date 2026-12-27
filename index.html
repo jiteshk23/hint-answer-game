@@ -50,30 +50,30 @@ h1{font-size:21px;margin:0}h2{font-size:19px;margin:0 0 12px}h3{font-size:15px;m
 #gameLayout{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;width:100%;max-width:100%;min-width:0}.round-top{display:grid;grid-template-columns:44px minmax(0,1fr);align-items:center;justify-content:start;gap:12px;width:100%;text-align:left}.round-top .sidebar-toggle{order:0;width:44px;height:44px;min-width:44px;min-height:44px;padding:0;margin:0;display:inline-flex;align-items:center;justify-content:center;flex:0 0 44px;border-radius:13px;line-height:1}.round-top strong{order:1;font-size:18px;min-width:0;text-align:left}.round-top #gameProgress,.round-top #roundState{display:none!important}.sidebar-toggle{flex:0 0 auto;padding:7px 10px;min-height:34px;line-height:1}.round-metrics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%;margin-top:0}.metric-chip{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;padding:8px 9px;border-radius:10px;border:1px solid #34445f;background:#0d1527;white-space:nowrap;overflow:hidden}.metric-label{font-size:9px;line-height:1.1;letter-spacing:.055em;font-weight:800;color:var(--muted)}.metric-chip strong{font-size:14px;line-height:1.2;color:var(--text);white-space:nowrap}.revealed-chip{border-left:3px solid #60a5fa}.viewing-chip{border-left:3px solid #a78bfa}.scoring-chip{border-left:3px solid #55d6a2}.scoring-chip strong{font-size:12px}@media(max-width:380px){.round-metrics{gap:5px}.metric-chip{padding:7px 6px}.metric-label{font-size:8px}.metric-chip strong{font-size:12px}.scoring-chip strong{font-size:10px}}.metric-separator{opacity:.6}.hint{font-size:18px;line-height:1.4;height:150px;min-height:150px;max-height:150px;overflow-y:auto;overflow-x:hidden;display:block;padding:16px 14px;border-radius:12px;background:#0d1527;border:1px solid #2b3955;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere}#hintPoints{display:block;box-sizing:border-box;margin-top:10px;height:40px;min-height:40px;max-height:40px;line-height:1.4;overflow:hidden}
 
 /* v50: screenshot-matched status and hint card */
-.game-status-card{background:transparent!important;border:1px solid #242424!important;border-radius:24px!important;padding:18px!important;gap:12px!important}
-.game-status-card .round-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;min-height:38px}
-.game-status-card .round-top strong{order:0;flex:1 1 auto;text-align:left;font-size:clamp(18px,4.6vw,24px);font-weight:500;white-space:nowrap}
-.game-status-card .round-top .solved-count{order:2;color:#a5a5a5;font-size:clamp(15px,4vw,21px);white-space:nowrap}
-.game-status-card .round-top .sidebar-toggle{order:3;width:38px;height:38px;min-width:38px;min-height:38px;flex-basis:38px}
-.game-status-card .round-metrics{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}
-.game-status-card .metric-chip{display:block;padding:0;border:0!important;background:transparent!important;border-radius:0;overflow:visible;white-space:normal}
-.game-status-card .metric-chip strong{font-size:clamp(20px,5.1vw,27px);line-height:1.2;font-weight:700}
-.game-status-card .revealed-chip strong{color:var(--text)}
-.game-status-card .scoring-chip strong{color:#16b957;font-size:clamp(20px,5.1vw,27px)}
-.game-status-card .game-hint-region{width:100%;min-width:0}
-.game-status-card .hint{height:150px;min-height:150px;max-height:150px;padding:18px 18px;background:#242424;border:0;border-radius:18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px}
+.game-header-region{background:transparent!important;border:0!important;border-radius:0!important;padding:0!important;gap:12px!important}
+.game-header-region .round-top{display:flex;align-items:center;justify-content:space-between;gap:10px;position:relative;min-height:38px}
+.game-header-region .round-top strong{order:0;flex:1 1 auto;text-align:left;font-size:clamp(18px,4.6vw,24px);font-weight:500;white-space:nowrap}
+.game-header-region .round-top .solved-count{order:2;color:#a5a5a5;font-size:clamp(15px,4vw,21px);white-space:nowrap}
+.game-header-region .round-top .sidebar-toggle{order:3;width:38px;height:38px;min-width:38px;min-height:38px;flex-basis:38px}
+.game-header-region .round-metrics{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0}
+.game-header-region .metric-chip{display:block;padding:0;border:0!important;background:transparent!important;border-radius:0;overflow:visible;white-space:normal}
+.game-header-region .metric-chip strong{font-size:clamp(20px,5.1vw,27px);line-height:1.2;font-weight:700}
+.game-header-region .revealed-chip strong{color:var(--text)}
+.game-header-region .scoring-chip strong{color:#16b957;font-size:clamp(20px,5.1vw,27px)}
+.game-hint-region{width:100%;min-width:0}
+.game-header-region .hint{height:150px;min-height:150px;max-height:150px;padding:18px 18px;background:#242424;border:0;border-radius:18px;display:flex;flex-direction:column;align-items:flex-start;justify-content:flex-start;gap:12px}
 .hint-position{display:block;flex:0 0 auto;color:#a9a9a9;font-size:clamp(15px,4vw,20px);font-weight:700;line-height:1.2;letter-spacing:.02em}
 .hint-copy{display:block;min-height:0;overflow-y:auto;overflow-x:hidden;width:100%;font-size:clamp(20px,5vw,27px);line-height:1.35;color:#fff;white-space:pre-wrap;overflow-wrap:anywhere}
-.game-status-card .hint.answer-revealed{background:#30264f;border:2px solid #a78bfa;align-items:center;justify-content:center;text-align:center}
-.game-status-card .hint.answer-revealed .hint-position{display:none}
-.game-status-card .hint.answer-revealed .hint-copy{font-size:clamp(28px,7vw,38px);font-weight:400;text-align:center}
+.game-header-region .hint.answer-revealed{background:#30264f;border:2px solid #a78bfa;align-items:center;justify-content:center;text-align:center}
+.game-header-region .hint.answer-revealed .hint-position{display:none}
+.game-header-region .hint.answer-revealed .hint-copy{font-size:clamp(28px,7vw,38px);font-weight:400;text-align:center}
 @media(max-width:600px){
- .game-status-card{padding:14px!important;border-radius:20px!important;gap:10px!important}
- .game-status-card .round-top strong{font-size:clamp(17px,4.5vw,22px)}
- .game-status-card .round-top .solved-count{font-size:clamp(14px,3.8vw,19px)}
- .game-status-card .round-metrics{gap:8px}
- .game-status-card .metric-chip strong,.game-status-card .scoring-chip strong{font-size:clamp(18px,5vw,24px)}
- .game-status-card .hint{height:150px;min-height:150px;max-height:150px;padding:16px;border-radius:16px;gap:10px}
+ .game-header-region{padding:14px!important;border-radius:20px!important;gap:10px!important}
+ .game-header-region .round-top strong{font-size:clamp(17px,4.5vw,22px)}
+ .game-header-region .round-top .solved-count{font-size:clamp(14px,3.8vw,19px)}
+ .game-header-region .round-metrics{gap:8px}
+ .game-header-region .metric-chip strong,.game-header-region .scoring-chip strong{font-size:clamp(18px,5vw,24px)}
+ .game-header-region .hint{height:150px;min-height:150px;max-height:150px;padding:16px;border-radius:16px;gap:10px}
  .hint-position{font-size:clamp(14px,3.8vw,18px)}
  .hint-copy{font-size:clamp(19px,5vw,24px)}
 }
@@ -472,6 +472,54 @@ body:has(#play:not(.hidden)) .round-top .sidebar-toggle {
 body:has(#play:not(.hidden)) .game-hint-region {
   margin-top: clamp(8px, 1.2dvh, 12px);
 }
+
+/* v52: keep the hint region as a sibling of the status header in the 1:2:3 game grid */
+@supports (height:100dvh) {
+  body:has(#play:not(.hidden)) #gameLayout main>.panel.stack > .game-header-region {
+    grid-row:1 !important;
+    min-height:0 !important;
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:flex-start !important;
+    overflow:visible !important;
+  }
+  body:has(#play:not(.hidden)) #gameLayout main>.panel.stack > .game-hint-region {
+    grid-row:2 !important;
+    min-height:0 !important;
+    width:100% !important;
+    display:flex !important;
+    flex-direction:column !important;
+    overflow:hidden !important;
+    margin-top:clamp(8px,1.2dvh,12px) !important;
+    padding-top:0 !important;
+  }
+  body:has(#play:not(.hidden)) #gameLayout main>.panel.stack > .game-hint-region > .hint {
+    flex:1 1 0 !important;
+    width:100% !important;
+    min-height:0 !important;
+    height:auto !important;
+    max-height:none !important;
+    box-sizing:border-box !important;
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:flex-start !important;
+    justify-content:flex-start !important;
+    overflow:auto !important;
+    background:#242424 !important;
+    border:0 !important;
+    border-radius:18px !important;
+    padding:clamp(12px,2dvh,20px) !important;
+    gap:clamp(8px,1.2dvh,12px) !important;
+  }
+  body:has(#play:not(.hidden)) #gameLayout main>.panel.stack > .game-hint-region > .hint.answer-revealed {
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+    background:#30264f !important;
+    border:2px solid #a78bfa !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -510,7 +558,7 @@ body:has(#play:not(.hidden)) .game-hint-region {
     </aside>
     <main>
       <div class="panel stack">
-        <div class="game-header-region game-status-card">
+        <div class="game-header-region">
           <div class="round-top">
             <button class="secondary sidebar-toggle" id="toggleRounds" type="button" aria-expanded="false" aria-controls="roundSidebar" aria-label="Jump to question">☰</button>
             <strong id="roundTitle">Question 1 of 1</strong>
@@ -520,10 +568,10 @@ body:has(#play:not(.hidden)) .game-hint-region {
             <div class="metric-chip revealed-chip"><strong><span id="revealedCount">1</span> hints revealed</strong></div>
             <div class="metric-chip scoring-chip"><strong><span id="pointsNow">—</span> <span id="pointWord">points</span></strong></div>
           </div>
-          <div class="game-hint-region">
-            <div class="hint" id="hintText"><span class="hint-position" id="hintPosition">HINT 1 / 1</span><span class="hint-copy" id="hintCopy">Press “Next” to begin.</span></div>
-            <div class="small muted hidden" id="hintPoints"></div>
-          </div>
+        </div>
+        <div class="game-hint-region">
+          <div class="hint" id="hintText"><span class="hint-position" id="hintPosition">HINT 1 / 1</span><span class="hint-copy" id="hintCopy">Press “Next” to begin.</span></div>
+          <div class="small muted hidden" id="hintPoints"></div>
         </div>
         <div class="game-controls-region">
           <div class="hint-toolbar">
