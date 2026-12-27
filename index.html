@@ -862,7 +862,7 @@ function setQuestionJumpOpen(open){
  sidebar.removeAttribute("style");
  button.setAttribute("aria-expanded",String(open));
  button.setAttribute("aria-controls","roundSidebar");
- button.textContent=open?"✕":"☰";
+ // Keep the hamburger element intact; replacing textContent destroys its centred icon.
  if(open){
    const list=$("roundList");
    list.replaceChildren();
