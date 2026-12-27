@@ -771,6 +771,156 @@ body:has(#play:not(.hidden)) .game-hint-region {
     box-sizing:border-box !important;
   }
 }
+
+/* v77: scrollable setup screen and gameplay-sized setup action buttons. */
+@supports (height:100dvh) {
+  body:has(#setup:not(.hidden)) { height:100dvh; min-height:100dvh; overflow:hidden; }
+  body:has(#setup:not(.hidden)) .app {
+    height:100dvh; min-height:0; display:flex; flex-direction:column; overflow:hidden;
+  }
+  body:has(#setup:not(.hidden)) #setup {
+    flex:1 1 auto; min-height:0; display:flex; flex-direction:column;
+    gap:clamp(8px,1.2dvh,12px); overflow-y:auto; overflow-x:hidden;
+    padding-bottom:env(safe-area-inset-bottom); -webkit-overflow-scrolling:touch;
+  }
+  body:has(#setup:not(.hidden)) #setup>.panel {
+    flex:0 0 auto; overflow:visible; gap:clamp(7px,1dvh,10px);
+    padding:clamp(10px,1.5dvh,14px);
+  }
+  body:has(#setup:not(.hidden)) #setup>.panel:has(#jsonFile) {
+    flex:0 0 auto; justify-content:flex-start;
+  }
+  body:has(#setup:not(.hidden)) #setup>.panel h2 {
+    font-size:clamp(17px,2.3dvh,20px); margin:0 0 2px;
+  }
+  body:has(#setup:not(.hidden)) #setup>.panel p {
+    font-size:clamp(13px,1.9dvh,16px); line-height:1.35;
+  }
+  body:has(#setup:not(.hidden)) #setup button:not(.player-row button) {
+    width:100%; min-height:clamp(56px,8.5dvh,76px);
+    padding:8px 12px; font-size:clamp(15px,2.2dvh,18px);
+    line-height:1.15; border-radius:16px;
+  }
+  body:has(#setup:not(.hidden)) .player-row input {
+    height:clamp(48px,7.5dvh,66px); padding:8px 14px;
+    font-size:clamp(15px,2.1dvh,18px);
+  }
+  body:has(#setup:not(.hidden)) .player-row button {
+    min-height:clamp(48px,7.5dvh,66px); width:clamp(48px,7.5dvh,66px);
+    padding:6px; font-size:clamp(17px,2.4dvh,20px);
+  }
+  body:has(#setup:not(.hidden)) #jsonFile {
+    width:100%; max-width:100%; font-size:clamp(13px,1.9dvh,16px);
+  }
+  body:has(#setup:not(.hidden)) #fileStatus,
+  body:has(#setup:not(.hidden)) #promptCopyStatus {
+    font-size:clamp(12px,1.7dvh,14px); line-height:1.35;
+  }
+}
+
+/* v78: fit the complete setup screen in the viewport; compact file-loading panel. */
+@supports (height:100dvh) {
+  body:has(#setup:not(.hidden)) {
+    height:100dvh; min-height:100dvh; overflow:hidden;
+  }
+  body:has(#setup:not(.hidden)) .app {
+    height:100dvh; min-height:0; display:flex; flex-direction:column;
+    overflow:hidden; padding-bottom:env(safe-area-inset-bottom);
+  }
+  body:has(#setup:not(.hidden)) .app-header {
+    flex:0 0 auto; margin-bottom:clamp(5px,.8dvh,8px);
+  }
+  body:has(#setup:not(.hidden)) #setup {
+    flex:1 1 0; min-height:0; display:flex; flex-direction:column;
+    gap:clamp(5px,.7dvh,7px); overflow:hidden;
+  }
+  body:has(#setup:not(.hidden)) #setup>.panel {
+    flex:0 0 auto; min-height:0; overflow:hidden;
+    padding:clamp(7px,1dvh,10px);
+    gap:clamp(4px,.55dvh,6px);
+  }
+  body:has(#setup:not(.hidden)) #setup>.panel h2 {
+    font-size:clamp(14px,1.9dvh,17px); line-height:1.15; margin:0 0 1px;
+  }
+  body:has(#setup:not(.hidden)) #setup>.panel p {
+    font-size:clamp(10px,1.35dvh,12px); line-height:1.2; margin:0;
+  }
+  body:has(#setup:not(.hidden)) #setup>#resumePanel {
+    flex:0 0 auto;
+  }
+  body:has(#setup:not(.hidden)) #setup>#resumePanel button {
+    min-height:clamp(40px,6dvh,52px); height:clamp(40px,6dvh,52px);
+    padding:5px 8px; font-size:clamp(12px,1.65dvh,15px);
+  }
+  body:has(#setup:not(.hidden)) #setup>.panel:has(#players) {
+    flex:0 0 auto;
+  }
+  body:has(#setup:not(.hidden)) #players {
+    gap:clamp(4px,.55dvh,6px);
+  }
+  body:has(#setup:not(.hidden)) .player-row input {
+    height:clamp(38px,5.6dvh,48px); padding:5px 10px;
+    font-size:clamp(12px,1.7dvh,15px);
+  }
+  body:has(#setup:not(.hidden)) .player-row button {
+    min-height:clamp(38px,5.6dvh,48px); height:clamp(38px,5.6dvh,48px);
+    width:clamp(38px,5.6dvh,48px); padding:4px;
+  }
+  body:has(#setup:not(.hidden)) #addPlayer {
+    min-height:clamp(40px,6dvh,52px); height:clamp(40px,6dvh,52px);
+    padding:5px 8px; font-size:clamp(12px,1.65dvh,15px);
+  }
+  body:has(#setup:not(.hidden)) #setup>.panel:has(#jsonFile) {
+    flex:1 1 0; display:flex; flex-direction:column;
+    justify-content:flex-start; gap:clamp(4px,.55dvh,6px);
+  }
+  body:has(#setup:not(.hidden)) #jsonFile {
+    width:100%; max-width:100%; font-size:clamp(11px,1.55dvh,14px);
+  }
+  body:has(#setup:not(.hidden)) #fileStatus,
+  body:has(#setup:not(.hidden)) #promptCopyStatus {
+    font-size:clamp(10px,1.35dvh,12px); line-height:1.2;
+  }
+  body:has(#setup:not(.hidden)) #startGame,
+  body:has(#setup:not(.hidden)) #copyAiPrompt {
+    min-height:clamp(42px,6.2dvh,54px); height:clamp(42px,6.2dvh,54px);
+    padding:5px 8px; font-size:clamp(12px,1.7dvh,15px);
+  }
+  body:has(#setup:not(.hidden)) #aiPromptPanel {
+    flex:0 0 auto;
+  }
+}
+@media(max-height:760px) {
+  body:has(#setup:not(.hidden)) #setup>.panel {padding:6px;gap:3px}
+  body:has(#setup:not(.hidden)) #setup>.panel h2 {font-size:13px}
+  body:has(#setup:not(.hidden)) #setup>.panel p {font-size:10px}
+  body:has(#setup:not(.hidden)) #setup>#resumePanel button,
+  body:has(#setup:not(.hidden)) #addPlayer,
+  body:has(#setup:not(.hidden)) #startGame,
+  body:has(#setup:not(.hidden)) #copyAiPrompt {min-height:36px;height:36px}
+  body:has(#setup:not(.hidden)) .player-row input,
+  body:has(#setup:not(.hidden)) .player-row button {height:34px;min-height:34px}
+}
+
+/* v79: make the native file-picker control a comfortably sized touch target. */
+@supports (height:100dvh) {
+  body:has(#setup:not(.hidden)) #jsonFile {
+    min-height:clamp(48px,7dvh,60px);
+    padding:5px 0;
+    font-size:clamp(13px,1.8dvh,16px);
+  }
+  body:has(#setup:not(.hidden)) #jsonFile::file-selector-button {
+    min-height:clamp(44px,6.5dvh,54px);
+    margin-right:10px;
+    padding:8px 16px;
+    border:1px solid #40516f;
+    border-radius:12px;
+    background:#263550;
+    color:#f2f5ff;
+    font:600 clamp(13px,1.8dvh,16px)/1.1 inherit;
+    cursor:pointer;
+  }
+}
 </style>
 </head>
 <body>
@@ -799,6 +949,12 @@ body:has(#play:not(.hidden)) .game-hint-region {
     <input id="jsonFile" type="file" accept=".json,application/json">
     <div id="fileStatus" class="small muted">No game file selected.</div>
     <button class="primary" id="startGame" disabled>Start game</button>
+  </div>
+  <div class="panel stack" id="aiPromptPanel">
+    <h2>Create a question bank with AI</h2>
+    <p class="muted small">Copy the prompt, paste it into your preferred AI chat, and describe the kind of questions you want. The AI will prepare a JSON file that this game can load.</p>
+    <button class="secondary" id="copyAiPrompt">Copy AI prompt</button>
+    <div id="promptCopyStatus" class="small muted" aria-live="polite">The prompt includes the required question format and encryption instructions.</div>
   </div>
 </section>
 <section id="play" class="hidden">
@@ -898,6 +1054,76 @@ function normalize(data){
  });
  return normalized;
 }
+const aiQuestionBankPrompt = `Create a question bank for the Hint & Answer game using the description I provide at the end.
+
+First, use my description to determine the subject, tone, audience and scope. If essential details are missing, ask concise clarifying questions before generating. Otherwise use sensible defaults and create a varied, high-quality set of questions.
+
+QUESTION WRITING
+- Questions are about globally recognizable people, unless my description specifies another subject.
+- Make the hints indirect and require lateral thinking. Do not reveal the answer too early.
+- Each question should have 5 progressively easier hints, from subtle to more revealing.
+- Hints must be factually accurate, distinct and concise. Avoid giving away the person's name or an obvious identifying phrase.
+- Use 10, 8, 6, 4, 2 points for hints 1–5 respectively.
+- Use 1 allowed guess per question.
+- Include a clear answer. Do not include explanations or extra fields.
+- Create the number of questions I request; if I do not specify a number, create 25.
+- Check facts and avoid duplicates.
+
+REQUIRED PLAINTEXT QUESTION FORMAT
+The decrypted content must be a JSON array. Every item must have exactly these fields:
+{
+  "numberOfHints": 5,
+  "guessesAllowed": 1,
+  "hints": [
+    {"hint": "Subtle hint", "points": 10},
+    {"hint": "Hint 2", "points": 8},
+    {"hint": "Hint 3", "points": 6},
+    {"hint": "Hint 4", "points": 4},
+    {"hint": "Hint 5", "points": 2}
+  ],
+  "answer": "Answer"
+}
+
+ENCRYPTION — REQUIRED
+Return an encrypted JSON question-bank file, not the plaintext array.
+- Use AES-256-GCM.
+- Generate a cryptographically random 32-byte key and 12-byte nonce.
+- Use the exact UTF-8 AAD string: "hint-game-question-bank-v1".
+- Encrypt the UTF-8 bytes of the compact JSON array. Use the standard AES-GCM output with the authentication tag appended to the ciphertext.
+- Base64-encode the key, nonce and ciphertext.
+- Do not Base64-encode the AAD; store it as the plain UTF-8 string.
+- The final JSON envelope must have this exact structure:
+{
+  "format": "hint-game-encrypted-question-bank",
+  "version": 1,
+  "algorithm": "AES-256-GCM",
+  "key_encoding": "base64",
+  "key": "<base64 key>",
+  "nonce_encoding": "base64",
+  "nonce": "<base64 nonce>",
+  "aad_encoding": "utf-8",
+  "aad": "hint-game-question-bank-v1",
+  "ciphertext_encoding": "base64",
+  "ciphertext": "<base64 ciphertext including authentication tag>"
+}
+
+Use a real cryptographic implementation (for example, Python's cryptography library or Web Crypto) to generate the random key/nonce and encrypt the data. Do not invent Base64 values or simulate encryption. Verify by decrypting your result and parsing it as JSON before returning it. Provide the final envelope as a downloadable .json file named hint_question_bank_encrypted.json. Do not print the plaintext questions or key separately.
+
+MY QUESTION-BANK DESCRIPTION:
+[Replace this line with the topics, people, difficulty, number of questions, tone, or other requirements you want.]`;
+$("copyAiPrompt").addEventListener("click",async()=>{
+ try{
+  await navigator.clipboard.writeText(aiQuestionBankPrompt);
+  $("promptCopyStatus").textContent="✓ Prompt copied. Paste it into your AI chat and replace the description placeholder.";
+ }catch(err){
+  const box=document.createElement("textarea");
+  box.value=aiQuestionBankPrompt;box.setAttribute("readonly","");
+  box.style.position="fixed";box.style.opacity="0";
+  document.body.appendChild(box);box.select();
+  const copied=document.execCommand("copy");box.remove();
+  $("promptCopyStatus").textContent=copied?"✓ Prompt copied. Paste it into your AI chat and replace the description placeholder.":"Could not copy automatically. Please try again in Safari.";
+ }
+});
 $("jsonFile").addEventListener("change",async e=>{
  const file=e.target.files[0];if(!file)return;
  try{
