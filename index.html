@@ -772,139 +772,54 @@ body:has(#play:not(.hidden)) .game-hint-region {
   }
 }
 
-/* v77: scrollable setup screen and gameplay-sized setup action buttons. */
+/* v80: saved-session landing screen and ordered new-game flow. */
 @supports (height:100dvh) {
-  body:has(#setup:not(.hidden)) { height:100dvh; min-height:100dvh; overflow:hidden; }
-  body:has(#setup:not(.hidden)) .app {
-    height:100dvh; min-height:0; display:flex; flex-direction:column; overflow:hidden;
-  }
   body:has(#setup:not(.hidden)) #setup {
-    flex:1 1 auto; min-height:0; display:flex; flex-direction:column;
-    gap:clamp(8px,1.2dvh,12px); overflow-y:auto; overflow-x:hidden;
-    padding-bottom:env(safe-area-inset-bottom); -webkit-overflow-scrolling:touch;
+    display:flex;
+    flex-direction:column;
+    min-height:0;
+    overflow:hidden;
+    gap:clamp(6px,.8dvh,9px);
   }
-  body:has(#setup:not(.hidden)) #setup>.panel {
-    flex:0 0 auto; overflow:visible; gap:clamp(7px,1dvh,10px);
-    padding:clamp(10px,1.5dvh,14px);
-  }
-  body:has(#setup:not(.hidden)) #setup>.panel:has(#jsonFile) {
-    flex:0 0 auto; justify-content:flex-start;
-  }
-  body:has(#setup:not(.hidden)) #setup>.panel h2 {
-    font-size:clamp(17px,2.3dvh,20px); margin:0 0 2px;
-  }
-  body:has(#setup:not(.hidden)) #setup>.panel p {
-    font-size:clamp(13px,1.9dvh,16px); line-height:1.35;
-  }
-  body:has(#setup:not(.hidden)) #setup button:not(.player-row button) {
-    width:100%; min-height:clamp(56px,8.5dvh,76px);
-    padding:8px 12px; font-size:clamp(15px,2.2dvh,18px);
-    line-height:1.15; border-radius:16px;
-  }
-  body:has(#setup:not(.hidden)) .player-row input {
-    height:clamp(48px,7.5dvh,66px); padding:8px 14px;
-    font-size:clamp(15px,2.1dvh,18px);
-  }
-  body:has(#setup:not(.hidden)) .player-row button {
-    min-height:clamp(48px,7.5dvh,66px); width:clamp(48px,7.5dvh,66px);
-    padding:6px; font-size:clamp(17px,2.4dvh,20px);
-  }
-  body:has(#setup:not(.hidden)) #jsonFile {
-    width:100%; max-width:100%; font-size:clamp(13px,1.9dvh,16px);
-  }
-  body:has(#setup:not(.hidden)) #fileStatus,
-  body:has(#setup:not(.hidden)) #promptCopyStatus {
-    font-size:clamp(12px,1.7dvh,14px); line-height:1.35;
-  }
-}
-
-/* v78: fit the complete setup screen in the viewport; compact file-loading panel. */
-@supports (height:100dvh) {
-  body:has(#setup:not(.hidden)) {
-    height:100dvh; min-height:100dvh; overflow:hidden;
-  }
-  body:has(#setup:not(.hidden)) .app {
-    height:100dvh; min-height:0; display:flex; flex-direction:column;
-    overflow:hidden; padding-bottom:env(safe-area-inset-bottom);
-  }
-  body:has(#setup:not(.hidden)) .app-header {
-    flex:0 0 auto; margin-bottom:clamp(5px,.8dvh,8px);
-  }
-  body:has(#setup:not(.hidden)) #setup {
-    flex:1 1 0; min-height:0; display:flex; flex-direction:column;
-    gap:clamp(5px,.7dvh,7px); overflow:hidden;
-  }
-  body:has(#setup:not(.hidden)) #setup>.panel {
-    flex:0 0 auto; min-height:0; overflow:hidden;
-    padding:clamp(7px,1dvh,10px);
-    gap:clamp(4px,.55dvh,6px);
-  }
-  body:has(#setup:not(.hidden)) #setup>.panel h2 {
-    font-size:clamp(14px,1.9dvh,17px); line-height:1.15; margin:0 0 1px;
-  }
-  body:has(#setup:not(.hidden)) #setup>.panel p {
-    font-size:clamp(10px,1.35dvh,12px); line-height:1.2; margin:0;
-  }
-  body:has(#setup:not(.hidden)) #setup>#resumePanel {
+  body:has(#setup:not(.hidden)) #resumePanel {
+    width:100%;
     flex:0 0 auto;
   }
-  body:has(#setup:not(.hidden)) #setup>#resumePanel button {
-    min-height:clamp(40px,6dvh,52px); height:clamp(40px,6dvh,52px);
-    padding:5px 8px; font-size:clamp(12px,1.65dvh,15px);
+  body:has(#setup:not(.hidden)) #newGameFlow {
+    min-height:0;
+    flex:1 1 auto;
+    display:flex;
+    flex-direction:column;
+    gap:clamp(6px,.8dvh,9px);
+    overflow:hidden;
   }
-  body:has(#setup:not(.hidden)) #setup>.panel:has(#players) {
+  body:has(#setup:not(.hidden)) #newGameFlow>.panel {
     flex:0 0 auto;
+    min-height:0;
+    padding:clamp(8px,1.1dvh,11px);
+    gap:clamp(5px,.7dvh,8px);
+    overflow:hidden;
   }
-  body:has(#setup:not(.hidden)) #players {
-    gap:clamp(4px,.55dvh,6px);
+  body:has(#setup:not(.hidden)) #newGameFlow h2 {
+    margin:0;
+    font-size:clamp(15px,2dvh,18px);
+    line-height:1.15;
   }
-  body:has(#setup:not(.hidden)) .player-row input {
-    height:clamp(38px,5.6dvh,48px); padding:5px 10px;
-    font-size:clamp(12px,1.7dvh,15px);
+  body:has(#setup:not(.hidden)) #newGameFlow p {
+    margin:0;
+    font-size:clamp(11px,1.5dvh,14px);
+    line-height:1.25;
   }
-  body:has(#setup:not(.hidden)) .player-row button {
-    min-height:clamp(38px,5.6dvh,48px); height:clamp(38px,5.6dvh,48px);
-    width:clamp(38px,5.6dvh,48px); padding:4px;
-  }
-  body:has(#setup:not(.hidden)) #addPlayer {
-    min-height:clamp(40px,6dvh,52px); height:clamp(40px,6dvh,52px);
-    padding:5px 8px; font-size:clamp(12px,1.65dvh,15px);
-  }
-  body:has(#setup:not(.hidden)) #setup>.panel:has(#jsonFile) {
-    flex:1 1 0; display:flex; flex-direction:column;
-    justify-content:flex-start; gap:clamp(4px,.55dvh,6px);
+  body:has(#setup:not(.hidden)) #newGameFlow button {
+    min-height:clamp(42px,6.2dvh,54px);
+    height:clamp(42px,6.2dvh,54px);
+    padding:5px 10px;
+    font-size:clamp(13px,1.8dvh,16px);
+    border-radius:14px;
   }
   body:has(#setup:not(.hidden)) #jsonFile {
-    width:100%; max-width:100%; font-size:clamp(11px,1.55dvh,14px);
-  }
-  body:has(#setup:not(.hidden)) #fileStatus,
-  body:has(#setup:not(.hidden)) #promptCopyStatus {
-    font-size:clamp(10px,1.35dvh,12px); line-height:1.2;
-  }
-  body:has(#setup:not(.hidden)) #startGame,
-  body:has(#setup:not(.hidden)) #copyAiPrompt {
-    min-height:clamp(42px,6.2dvh,54px); height:clamp(42px,6.2dvh,54px);
-    padding:5px 8px; font-size:clamp(12px,1.7dvh,15px);
-  }
-  body:has(#setup:not(.hidden)) #aiPromptPanel {
-    flex:0 0 auto;
-  }
-}
-@media(max-height:760px) {
-  body:has(#setup:not(.hidden)) #setup>.panel {padding:6px;gap:3px}
-  body:has(#setup:not(.hidden)) #setup>.panel h2 {font-size:13px}
-  body:has(#setup:not(.hidden)) #setup>.panel p {font-size:10px}
-  body:has(#setup:not(.hidden)) #setup>#resumePanel button,
-  body:has(#setup:not(.hidden)) #addPlayer,
-  body:has(#setup:not(.hidden)) #startGame,
-  body:has(#setup:not(.hidden)) #copyAiPrompt {min-height:36px;height:36px}
-  body:has(#setup:not(.hidden)) .player-row input,
-  body:has(#setup:not(.hidden)) .player-row button {height:34px;min-height:34px}
-}
-
-/* v79: make the native file-picker control a comfortably sized touch target. */
-@supports (height:100dvh) {
-  body:has(#setup:not(.hidden)) #jsonFile {
+    display:block;
+    width:100%;
     min-height:clamp(48px,7dvh,60px);
     padding:5px 0;
     font-size:clamp(13px,1.8dvh,16px);
@@ -918,8 +833,46 @@ body:has(#play:not(.hidden)) .game-hint-region {
     background:#263550;
     color:#f2f5ff;
     font:600 clamp(13px,1.8dvh,16px)/1.1 inherit;
-    cursor:pointer;
   }
+  body:has(#setup:not(.hidden)) #fileStatus {
+    font-size:clamp(11px,1.5dvh,13px);
+    line-height:1.2;
+  }
+  body:has(#setup:not(.hidden)) #players {
+    display:flex;
+    flex-direction:column;
+    gap:clamp(4px,.55dvh,6px);
+  }
+  body:has(#setup:not(.hidden)) .player-row input {
+    height:clamp(38px,5.6dvh,48px);
+    padding:5px 10px;
+    font-size:clamp(12px,1.7dvh,15px);
+  }
+  body:has(#setup:not(.hidden)) .player-row button {
+    min-height:clamp(38px,5.6dvh,48px);
+    height:clamp(38px,5.6dvh,48px);
+    width:clamp(38px,5.6dvh,48px);
+    padding:4px;
+  }
+  body:has(#setup:not(.hidden)) #playersPanel {
+    flex:1 1 auto !important;
+    display:flex;
+    flex-direction:column;
+    justify-content:flex-start;
+  }
+  body:has(#setup:not(.hidden)) #startGame {
+    margin-top:auto;
+  }
+}
+@media(max-height:760px) {
+  body:has(#setup:not(.hidden)) #newGameFlow {gap:5px}
+  body:has(#setup:not(.hidden)) #newGameFlow>.panel {padding:6px;gap:4px}
+  body:has(#setup:not(.hidden)) #newGameFlow h2 {font-size:14px}
+  body:has(#setup:not(.hidden)) #newGameFlow button {min-height:38px;height:38px}
+  body:has(#setup:not(.hidden)) #jsonFile {min-height:42px}
+  body:has(#setup:not(.hidden)) #jsonFile::file-selector-button {min-height:38px}
+  body:has(#setup:not(.hidden)) .player-row input,
+  body:has(#setup:not(.hidden)) .player-row button {height:34px;min-height:34px}
 }
 </style>
 </head>
@@ -938,23 +891,25 @@ body:has(#play:not(.hidden)) .game-hint-region {
     <button class="danger" id="discardSaved">Discard saved game</button>
   </div>
 
-  <div class="panel stack">
-    <h2>Set up players</h2>
-    <div id="players"></div>
-    <button class="secondary" id="addPlayer">＋ Add player</button>
-  </div>
-  <div class="panel stack">
-    <h2>Load your game</h2>
-    <p class="muted small">Choose a game JSON file stored on your iPhone. The game runs locally in this page; no account or internet connection is needed.</p>
-    <input id="jsonFile" type="file" accept=".json,application/json">
-    <div id="fileStatus" class="small muted">No game file selected.</div>
-    <button class="primary" id="startGame" disabled>Start game</button>
-  </div>
-  <div class="panel stack" id="aiPromptPanel">
-    <h2>Create a question bank with AI</h2>
-    <p class="muted small">Copy the prompt, paste it into your preferred AI chat, and describe the kind of questions you want. The AI will prepare a JSON file that this game can load.</p>
-    <button class="secondary" id="copyAiPrompt">Copy AI prompt</button>
-    <div id="promptCopyStatus" class="small muted" aria-live="polite">The prompt includes the required question format and encryption instructions.</div>
+  <div id="newGameFlow" class="stack" style="display:none">
+    <div class="panel stack" id="aiPromptPanel">
+      <h2>Create a question bank with AI</h2>
+      <p class="muted small">Copy the prompt, paste it into your preferred AI chat, and describe the kind of questions you want. The AI will prepare a JSON file that this game can load.</p>
+      <button class="secondary" id="copyAiPrompt">Copy AI prompt</button>
+    </div>
+
+    <div class="panel stack" id="loadGamePanel">
+      <h2>Load your game</h2>
+      <input id="jsonFile" type="file" accept=".json,application/json">
+      <div id="fileStatus" class="small muted">No game file selected.</div>
+    </div>
+
+    <div class="panel stack" id="playersPanel">
+      <h2>Set up players</h2>
+      <div id="players"></div>
+      <button class="secondary" id="addPlayer">＋ Add player</button>
+      <button class="primary" id="startGame" disabled>Start game</button>
+    </div>
   </div>
 </section>
 <section id="play" class="hidden">
@@ -1025,15 +980,19 @@ let players=[], game=[], scores={}, roundStates=[], current=0, loadedName="Game"
 function addPlayer(name=""){const wrap=document.createElement("div");wrap.className="player-row";const input=document.createElement("input");input.type="text";input.placeholder="Player name";input.value=name;const remove=document.createElement("button");remove.className="secondary";remove.textContent="−";remove.onclick=()=>{if($("players").children.length>1)wrap.remove()};wrap.append(input,remove);$("players").append(wrap)}
 addPlayer();addPlayer();
 try {
-  if (localStorage.getItem("hint-answer-game-session-v1")) {
-    $("resumePanel").style.display = "grid";
-    $("resumeGame").onclick = () => restoreSession();
-    $("discardSaved").onclick = () => {
-      localStorage.removeItem("hint-answer-game-session-v1");
-      $("resumePanel").style.display = "none";
-    };
-  }
-} catch(e) {}
+  const hasSavedGame=!!localStorage.getItem("hint-answer-game-session-v1");
+  $("resumePanel").style.display=hasSavedGame?"grid":"none";
+  $("newGameFlow").style.display=hasSavedGame?"none":"flex";
+  $("resumeGame").onclick=()=>restoreSession();
+  $("discardSaved").onclick=()=>{
+    localStorage.removeItem("hint-answer-game-session-v1");
+    $("resumePanel").style.display="none";
+    $("newGameFlow").style.display="flex";
+  };
+} catch(e) {
+  $("resumePanel").style.display="none";
+  $("newGameFlow").style.display="flex";
+}
 $("addPlayer").addEventListener("click",()=>addPlayer());
 function normalize(data){
  if(!Array.isArray(data)||!data.length)throw Error("The JSON root must be a non-empty list of questions.");
@@ -1114,14 +1073,14 @@ MY QUESTION-BANK DESCRIPTION:
 $("copyAiPrompt").addEventListener("click",async()=>{
  try{
   await navigator.clipboard.writeText(aiQuestionBankPrompt);
-  $("promptCopyStatus").textContent="✓ Prompt copied. Paste it into your AI chat and replace the description placeholder.";
+  $("copyAiPrompt").textContent="✓ Prompt copied";
  }catch(err){
   const box=document.createElement("textarea");
   box.value=aiQuestionBankPrompt;box.setAttribute("readonly","");
   box.style.position="fixed";box.style.opacity="0";
   document.body.appendChild(box);box.select();
   const copied=document.execCommand("copy");box.remove();
-  $("promptCopyStatus").textContent=copied?"✓ Prompt copied. Paste it into your AI chat and replace the description placeholder.":"Could not copy automatically. Please try again in Safari.";
+  $("copyAiPrompt").textContent=copied?"✓ Prompt copied":"Copy failed — try again";
  }
 });
 $("jsonFile").addEventListener("change",async e=>{
