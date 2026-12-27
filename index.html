@@ -905,8 +905,9 @@ $("jsonFile").addEventListener("change",async e=>{
   if(parsed?.format==="hint-game-encrypted-question-bank"){
    const decodeBase64=value=>Uint8Array.from(atob(value),c=>c.charCodeAt(0));
    const key=await crypto.subtle.importKey("raw",decodeBase64(parsed.key),{name:"AES-GCM"},false,["decrypt"]);
+   const aad=parsed.aad_encoding==="base64"?decodeBase64(parsed.aad):new TextEncoder().encode(parsed.aad);
    const plaintext=await crypto.subtle.decrypt(
-    {name:"AES-GCM",iv:decodeBase64(parsed.nonce),additionalData:decodeBase64(parsed.aad)},
+    {name:"AES-GCM",iv:decodeBase64(parsed.nonce),additionalData:aad},
     key,
     decodeBase64(parsed.ciphertext)
    );
