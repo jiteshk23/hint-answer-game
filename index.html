@@ -669,24 +669,74 @@ body:has(#play:not(.hidden)) .game-hint-region {
 }
 
 
-/* v69: align the flex status row to the header's text/button content edges.
-   The header layout itself is intentionally untouched. The 3.6vw inset matches
-   the existing content inset visible between the panel edge and header content. */
+/* v72: all gameplay content shares one alignment container.
+   Header, status, hint card and controls are direct descendants of this wrapper.
+   The wrapper owns the page width; rows share its content box. */
 @supports (height:100dvh) {
-  body:has(#play:not(.hidden)) .game-hint-region {
-    padding-left:0 !important;
-    padding-right:0 !important;
+  body:has(#play:not(.hidden)) #gameLayout main>.panel.stack {
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:minmax(0,1fr) !important;
+    row-gap:0 !important;
+    height:100% !important;
+    min-height:0 !important;
   }
-  body:has(#play:not(.hidden)) .game-hint-region .round-metrics {
+  body:has(#play:not(.hidden)) #gameLayout main>.panel.stack > .game-alignment-region {
+    grid-row:1 !important;
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:auto minmax(0,2fr) minmax(0,3fr) !important;
+    width:100% !important;
+    height:100% !important;
+    min-height:0 !important;
+    box-sizing:border-box !important;
+    gap:0 !important;
+    padding:0 !important;
+    margin:0 !important;
+    overflow:hidden !important;
+  }
+  body:has(#play:not(.hidden)) .game-alignment-region > .game-header-region {
+    grid-row:1 !important;
+    width:100% !important;
+    min-height:0 !important;
+    display:flex !important;
+    flex-direction:column !important;
+    justify-content:flex-start !important;
+    gap:clamp(5px,.8dvh,9px) !important;
+    padding:0 !important;
+    margin:0 !important;
+  }
+  body:has(#play:not(.hidden)) .game-alignment-region > .game-header-region > .round-metrics {
     display:flex !important;
     flex-direction:row !important;
     justify-content:space-between !important;
     align-items:center !important;
     width:100% !important;
     margin:0 !important;
-    padding-left:clamp(24px,3.6vw,32px) !important;
-    padding-right:clamp(24px,3.6vw,32px) !important;
+    padding:0 !important;
     box-sizing:border-box !important;
+  }
+  body:has(#play:not(.hidden)) .game-alignment-region > .game-hint-region {
+    grid-row:2 !important;
+    width:100% !important;
+    min-height:0 !important;
+    box-sizing:border-box !important;
+    display:flex !important;
+    flex-direction:column !important;
+    overflow:hidden !important;
+    margin:0 !important;
+    padding:clamp(8px,1.2dvh,12px) 0 !important;
+    gap:clamp(6px,.8dvh,8px) !important;
+  }
+  body:has(#play:not(.hidden)) .game-alignment-region > .game-controls-region {
+    grid-row:3 !important;
+    width:100% !important;
+    min-height:0 !important;
+    display:grid !important;
+    grid-template-columns:minmax(0,1fr) !important;
+    grid-template-rows:repeat(6,minmax(0,1fr)) !important;
+    gap:clamp(4px,.65dvh,7px) !important;
+    align-content:stretch !important;
   }
 }
 
@@ -728,18 +778,20 @@ body:has(#play:not(.hidden)) .game-hint-region {
     </aside>
     <main>
       <div class="panel stack">
-        <div class="game-header-region">
+        <div class="game-alignment-region">
+          <div class="game-header-region">
           <div class="round-top">
             <button class="secondary sidebar-toggle" id="toggleRounds" type="button" aria-expanded="false" aria-controls="roundSidebar" aria-label="Jump to question"><svg class="hamburger-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path id="hamburgerPath" d="M3 6H21 M3 12H21 M3 18H21" /></svg></button>
             <strong id="roundTitle">Question 1 of 1</strong>
             <span class="solved-count" id="solvedCount">0 solved</span>
           </div>
-        </div>
-        <div class="game-hint-region">
           <div class="round-metrics" aria-label="Hint and scoring status">
             <div class="metric-chip revealed-chip"><strong><span id="revealedCount">1</span> hints revealed</strong></div>
             <div class="metric-chip scoring-chip"><strong><span id="pointsNow">—</span> <span id="pointWord">points</span></strong></div>
           </div>
+          
+                  </div>
+        <div class="game-hint-region">
           <div class="hint" id="hintText"><span class="hint-position" id="hintPosition">HINT 1 / 1</span><span class="hint-copy" id="hintCopy">Press “Next” to begin.</span></div>
           <div class="small muted hidden" id="hintPoints"></div>
         </div>
@@ -761,6 +813,7 @@ body:has(#play:not(.hidden)) .game-hint-region {
           <button class="success" id="solved">Give score</button>
           <button class="score-action" id="scoreButton">Show scoreboard</button>
           <button class="danger end-action" id="endGame">Exit game</button>
+        </div>
         </div>
 
       </div>
