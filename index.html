@@ -668,6 +668,17 @@ body:has(#play:not(.hidden)) .game-hint-region {
   }
 }
 
+
+/* v60: align hint-status row with question title and drawer button */
+@supports (height:100dvh) {
+  body:has(#play:not(.hidden)) .game-hint-region .round-metrics {
+    margin-left:clamp(24px,3.6vw,32px) !important;
+    margin-right:clamp(24px,3.6vw,32px) !important;
+    width:auto !important;
+    box-sizing:border-box !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -727,8 +738,8 @@ body:has(#play:not(.hidden)) .game-hint-region {
             <button class="primary" id="nextHint"><span>Next hint</span><span class="nav-arrow" aria-hidden="true">→</span></button>
           </div>
           <div class="question-nav">
-            <button class="secondary" id="prevRound"><span class="nav-arrow" aria-hidden="true">←</span><span>Prev question</span></button>
-            <button class="secondary" id="nextRound"><span>Next question</span><span class="nav-arrow" aria-hidden="true">→</span></button>
+            <button class="primary" id="prevRound"><span class="nav-arrow" aria-hidden="true">←</span><span>Prev question</span></button>
+            <button class="primary" id="nextRound"><span>Next question</span><span class="nav-arrow" aria-hidden="true">→</span></button>
           </div>
           <div class="answer-swipe" id="toggleAnswer" role="button" tabindex="0"
                aria-label="Swipe left to right to reveal the answer">
@@ -823,6 +834,8 @@ function render(){
  $("hintPoints").textContent="";
  $("prevHint").disabled=!visible||idx<=1;
  $("nextHint").disabled=idx>=r.hints.length;
+ // Red warns that tapping Next will reveal a new hint and reduce the available score.
+ $("nextHint").classList.toggle("danger",!s.done&&idx===visible&&visible<r.hints.length);
  $("solved").disabled=s.done||visible===0;
  $("solved").textContent=s.done?(s.solvedBy?"Scored":"Question completed"):"Give score";
  $("prevRound").disabled=current===0;$("nextRound").disabled=current===game.length-1;
