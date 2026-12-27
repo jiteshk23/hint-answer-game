@@ -631,6 +631,43 @@ body:has(#play:not(.hidden)) .game-hint-region {
   }
 }
 
+
+/* v59: restore secondary hint status sizing, align hint region, and centre drawer icon */
+@supports (height:100dvh) {
+  body:has(#play:not(.hidden)) .game-hint-region {
+    padding-left:clamp(24px,3.6vw,32px) !important;
+    padding-right:0 !important;
+  }
+  body:has(#play:not(.hidden)) .game-hint-region .metric-chip strong {
+    font-size:clamp(12px,1.65dvh,14px) !important;
+    line-height:1.2 !important;
+    font-weight:700 !important;
+  }
+  body:has(#play:not(.hidden)) .round-top .sidebar-toggle {
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:0 !important;
+    line-height:0 !important;
+  }
+  body:has(#play:not(.hidden)) .round-top .sidebar-toggle .hamburger-icon {
+    display:block !important;
+    width:26px !important;
+    height:26px !important;
+    flex:0 0 26px !important;
+    margin:0 !important;
+    overflow:visible !important;
+    background:none !important;
+    transform:none !important;
+  }
+  body:has(#play:not(.hidden)) .round-top .sidebar-toggle .hamburger-icon path {
+    fill:none !important;
+    stroke:currentColor !important;
+    stroke-width:2.8 !important;
+    stroke-linecap:round !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -671,7 +708,7 @@ body:has(#play:not(.hidden)) .game-hint-region {
       <div class="panel stack">
         <div class="game-header-region">
           <div class="round-top">
-            <button class="secondary sidebar-toggle" id="toggleRounds" type="button" aria-expanded="false" aria-controls="roundSidebar" aria-label="Jump to question"><span class="hamburger-icon" aria-hidden="true"></span></button>
+            <button class="secondary sidebar-toggle" id="toggleRounds" type="button" aria-expanded="false" aria-controls="roundSidebar" aria-label="Jump to question"><svg class="hamburger-icon" aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path id="hamburgerPath" d="M3 6H21 M3 12H21 M3 18H21" /></svg></button>
             <strong id="roundTitle">Question 1 of 1</strong>
             <span class="solved-count" id="solvedCount">0 solved</span>
           </div>
@@ -862,7 +899,8 @@ function setQuestionJumpOpen(open){
  sidebar.removeAttribute("style");
  button.setAttribute("aria-expanded",String(open));
  button.setAttribute("aria-controls","roundSidebar");
- // Keep the hamburger element intact; replacing textContent destroys its centred icon.
+ const iconPath=button.querySelector("#hamburgerPath");
+  if(iconPath) iconPath.setAttribute("d",open?"M5 5L19 19 M19 5L5 19":"M3 6H21 M3 12H21 M3 18H21");
  if(open){
    const list=$("roundList");
    list.replaceChildren();
