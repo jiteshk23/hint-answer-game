@@ -725,7 +725,7 @@ body:has(#play:not(.hidden)) .game-hint-region {
     flex-direction:column !important;
     overflow:hidden !important;
     margin:0 !important;
-    padding:clamp(8px,1.2dvh,12px) 0 !important;
+    padding:2px 0 clamp(8px,1.2dvh,12px) !important;
     gap:clamp(6px,.8dvh,8px) !important;
   }
   body:has(#play:not(.hidden)) .game-alignment-region > .game-controls-region {
@@ -740,6 +740,37 @@ body:has(#play:not(.hidden)) .game-hint-region {
   }
 }
 
+
+/* v74: separate the hint label from the body; center body text in both axes. */
+@supports (height:100dvh) {
+  body:has(#play:not(.hidden)) .game-hint-region #hintText {
+    display:flex !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    justify-content:flex-start !important;
+    text-align:left !important;
+    min-height:0 !important;
+    box-sizing:border-box !important;
+  }
+  body:has(#play:not(.hidden)) .game-hint-region #hintPosition {
+    display:block !important;
+    flex:0 0 auto !important;
+    width:100% !important;
+    text-align:left !important;
+  }
+  body:has(#play:not(.hidden)) .game-hint-region #hintCopy {
+    display:flex !important;
+    flex:1 1 auto !important;
+    min-height:0 !important;
+    width:100% !important;
+    align-items:center !important;
+    justify-content:center !important;
+    text-align:center !important;
+    overflow-y:auto !important;
+    overflow-x:hidden !important;
+    box-sizing:border-box !important;
+  }
+}
 </style>
 </head>
 <body>
