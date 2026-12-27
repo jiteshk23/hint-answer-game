@@ -487,11 +487,13 @@ body:has(#play:not(.hidden)) .game-hint-region {
     grid-row:2 !important;
     min-height:0 !important;
     width:100% !important;
+    box-sizing:border-box !important;
     display:flex !important;
     flex-direction:column !important;
     overflow:hidden !important;
-    margin-top:clamp(8px,1.2dvh,12px) !important;
-    padding-top:0 !important;
+    margin:0 !important;
+    padding-block:clamp(8px,1.2dvh,12px) !important;
+    padding-inline:0 !important;
   }
   body:has(#play:not(.hidden)) #gameLayout main>.panel.stack > .game-hint-region > .hint {
     flex:1 1 0 !important;
@@ -518,6 +520,10 @@ body:has(#play:not(.hidden)) .game-hint-region {
     background:#30264f !important;
     border:2px solid #a78bfa !important;
   }
+  body:has(#play:not(.hidden)) #gameLayout main>.panel.stack > .game-hint-region > .hint.answer-revealed .hint-position {
+    display:none !important;
+  }
+
 }
 
 </style>
