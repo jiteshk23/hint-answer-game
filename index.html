@@ -526,6 +526,66 @@ body:has(#play:not(.hidden)) .game-hint-region {
 
 }
 
+
+
+/* v54: align hint context with its card; balance card whitespace; centre drawer glyph */
+@supports (height:100dvh) {
+  body:has(#play:not(.hidden)) #gameLayout main>.panel.stack {
+    grid-template-rows:auto minmax(0,2fr) minmax(0,3fr) !important;
+    row-gap:0 !important;
+  }
+  body:has(#play:not(.hidden)) .game-header-region {
+    gap:0 !important;
+  }
+  body:has(#play:not(.hidden)) .game-hint-region {
+    grid-row:2 !important;
+    box-sizing:border-box !important;
+    display:flex !important;
+    flex-direction:column !important;
+    min-height:0 !important;
+    overflow:hidden !important;
+    margin:0 !important;
+    padding:clamp(8px,1.2dvh,12px) 0 !important;
+    gap:clamp(6px,.8dvh,8px) !important;
+  }
+  body:has(#play:not(.hidden)) .game-hint-region .round-metrics {
+    flex:0 0 auto !important;
+    min-height:0 !important;
+    height:auto !important;
+    margin:0 !important;
+    align-items:center !important;
+  }
+  body:has(#play:not(.hidden)) .game-hint-region .hint {
+    flex:1 1 0 !important;
+    min-height:0 !important;
+    height:auto !important;
+    max-height:none !important;
+    margin:0 !important;
+  }
+  body:has(#play:not(.hidden)) .round-top .sidebar-toggle {
+    position:relative !important;
+    display:flex !important;
+    align-items:center !important;
+    justify-content:center !important;
+    padding:0 !important;
+    line-height:0 !important;
+  }
+  body:has(#play:not(.hidden)) .hamburger-icon {
+    display:block !important;
+    width:clamp(19px,2.7dvh,25px) !important;
+    height:clamp(16px,2.3dvh,21px) !important;
+    background:linear-gradient(to bottom,
+      currentColor 0 3px,
+      transparent 3px calc(50% - 1.5px),
+      currentColor calc(50% - 1.5px) calc(50% + 1.5px),
+      transparent calc(50% + 1.5px) calc(100% - 3px),
+      currentColor calc(100% - 3px) 100%) !important;
+    flex:0 0 auto !important;
+    margin:0 !important;
+    transform:none !important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -566,16 +626,16 @@ body:has(#play:not(.hidden)) .game-hint-region {
       <div class="panel stack">
         <div class="game-header-region">
           <div class="round-top">
-            <button class="secondary sidebar-toggle" id="toggleRounds" type="button" aria-expanded="false" aria-controls="roundSidebar" aria-label="Jump to question">☰</button>
+            <button class="secondary sidebar-toggle" id="toggleRounds" type="button" aria-expanded="false" aria-controls="roundSidebar" aria-label="Jump to question"><span class="hamburger-icon" aria-hidden="true"></span></button>
             <strong id="roundTitle">Question 1 of 1</strong>
             <span class="solved-count" id="solvedCount">0 solved</span>
           </div>
+        </div>
+        <div class="game-hint-region">
           <div class="round-metrics" aria-label="Hint and scoring status">
             <div class="metric-chip revealed-chip"><strong><span id="revealedCount">1</span> hints revealed</strong></div>
             <div class="metric-chip scoring-chip"><strong><span id="pointsNow">—</span> <span id="pointWord">points</span></strong></div>
           </div>
-        </div>
-        <div class="game-hint-region">
           <div class="hint" id="hintText"><span class="hint-position" id="hintPosition">HINT 1 / 1</span><span class="hint-copy" id="hintCopy">Press “Next” to begin.</span></div>
           <div class="small muted hidden" id="hintPoints"></div>
         </div>
@@ -596,7 +656,7 @@ body:has(#play:not(.hidden)) .game-hint-region {
           </div>
           <button class="success" id="solved">Give score</button>
           <button class="score-action" id="scoreButton">Show scoreboard</button>
-          <button class="danger end-action" id="endGame">End game</button>
+          <button class="danger end-action" id="endGame">Exit game</button>
         </div>
 
       </div>
@@ -611,7 +671,7 @@ body:has(#play:not(.hidden)) .game-hint-region {
 </dialog>
 <section id="results" class="hidden">
   <div class="panel stack results-card"><h2>🏆 Final scoreboard</h2><div class="muted small" id="finishMessage"></div><div id="scoreboard"></div>
-  <div class="results-footer"><button class="secondary" id="backToGame">Back to game</button><button class="primary hidden" id="newGame" style="margin-top:9px">New game</button></div></div>
+  <div class="results-footer"><button class="secondary" id="backToGame">Back to game</button></div></div>
 </section>
 </div>
 <script>
@@ -852,12 +912,11 @@ answerButton.addEventListener("keyup",e=>{
 });
 answerButton.addEventListener("blur",()=>{if(swipeAnswerShown){setSwipeAnswer(false);resetAnswerSwipe()}});
 answerButton.oncontextmenu=e=>e.preventDefault();
-$("endGame").onclick=()=>{if(confirm("End the game and show the scoreboard?"))finish()};
+$("endGame").onclick=()=>{show("setup");$("headerStatus").textContent="Offline game"};
 $("scoreButton").onclick=()=>finish(false);
-function finish(allDone=true){$("finishMessage").textContent=allDone?"All questions are complete.":"Scoreboard (game can be resumed).";$("newGame").classList.toggle("hidden",!allDone);const sorted=players.map(p=>({p,score:scores[p]})).sort((a,b)=>b.score-a.score);$("scoreboard").innerHTML="";sorted.forEach((x,i)=>{const d=document.createElement("div");d.className="score-row";d.innerHTML=`<span>${i+1}. ${escapeHtml(x.p)}</span><strong>${x.score} pts</strong>`;$("scoreboard").append(d)});show("results")}
+function finish(allDone=true){$("finishMessage").textContent=allDone?"All questions are complete.":"Scoreboard (game can be resumed).";const sorted=players.map(p=>({p,score:scores[p]})).sort((a,b)=>b.score-a.score);$("scoreboard").innerHTML="";sorted.forEach((x,i)=>{const d=document.createElement("div");d.className="score-row";d.innerHTML=`<span>${i+1}. ${escapeHtml(x.p)}</span><strong>${x.score} pts</strong>`;$("scoreboard").append(d)});show("results")}
 function escapeHtml(s){return s.replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
 $("backToGame").onclick=()=>{show("play");render()};
-$("newGame").onclick=()=>{if(confirm("Start a new game? Current scores will be cleared.")){show("setup");$("headerStatus").textContent="Offline game"}};
 
 // PWA install + offline registration
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
